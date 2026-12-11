@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+body { margin: 0; font-family: sans-serif; background: #eee; }
+.hero { height: 100vh; background: #111; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+.partners { height: 250px; background: #fff; color: #333; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+
+.models-section-wrap {
+    position: relative;
+    background-color: #ffffff;
+    min-height: 800px;
+    padding: 80px 40px;
+    overflow: hidden;
+}
+
+.models-section-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: #0a0a0c;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.models-section-wrap.theme-dark::before {
+    clip-path: inset(0 0 0 0);
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+.journey-headline {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #0f172a;
+    transition: color 0.5s ease 0.15s;
+    margin-bottom: 40px;
+}
+
+.models-section-wrap.theme-dark .journey-headline {
+    color: #ffffff !important;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+}
+.card {
+    flex: 1;
+    height: 300px;
+    border-radius: 16px;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+<body>
+<div class="hero">HERO SECTION</div>
+<div class="partners">BRAND PARTNERS (WHITE)</div>
+<div class="models-section-wrap" id="models-section">
+    <div class="container">
+        <h2 class="journey-headline">Your Climax Sport journey starts now.</h2>
+        <div class="cards">
+            <div class="card">Car 1</div>
+            <div class="card">Car 2</div>
+        </div>
+    </div>
+</div>
+<script>
+window.addEventListener('scroll', () => {
+    const s = document.getElementById('models-section');
+    const r = s.getBoundingClientRect();
+    if (r.top <= 80) {
+        s.classList.add('theme-dark');
+    } else {
+        s.classList.remove('theme-dark');
+    }
+});
+</script>
+</body>
+</html>

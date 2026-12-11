@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+    <defs>
+        <linearGradient id="bmwSilverRing" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="40%" stop-color="#cbd5e1"/>
+            <stop offset="80%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+    </defs>
+    <!-- Outer Silver Border -->
+    <circle cx="50" cy="50" r="47" stroke="url(#bmwSilverRing)" stroke-width="3" fill="#0d0d11"/>
+    <!-- Inner Silver Ring -->
+    <circle cx="50" cy="50" r="32" stroke="url(#bmwSilverRing)" stroke-width="2.5" fill="none"/>
+
+    <!-- BMW Letters in Outer Band -->
+    <!-- M at Top Center -->
+    <text x="50" y="24" font-family="'Outfit', 'Inter', Arial, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">M</text>
+    <!-- B at Top Left -->
+    <text x="28" y="29" font-family="'Outfit', 'Inter', Arial, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle" transform="rotate(-38 28 29)">B</text>
+    <!-- W at Top Right -->
+    <text x="72" y="29" font-family="'Outfit', 'Inter', Arial, sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle" transform="rotate(38 72 29)">W</text>
+
+    <!-- Inner Circle Quadrants (Radius 30.5) -->
+    <g transform="translate(50, 50)">
+        <!-- Top Right: Bavarian Azure Blue -->
+        <path d="M 0,0 L 0,-30.5 A 30.5 30.5 0 0 1 30.5,0 Z" fill="#0066b1"/>
+        <!-- Bottom Left: Bavarian Azure Blue -->
+        <path d="M 0,0 L 0,30.5 A 30.5 30.5 0 0 1 -30.5,0 Z" fill="#0066b1"/>
+        <!-- Top Left: Pure White -->
+        <path d="M 0,0 L -30.5,0 A 30.5 30.5 0 0 1 0,-30.5 Z" fill="#ffffff"/>
+        <!-- Bottom Right: Pure White -->
+        <path d="M 0,0 L 30.5,0 A 30.5 30.5 0 0 1 0,30.5 Z" fill="#ffffff"/>
+        <!-- Black quadrant dividing lines -->
+        <line x1="-30.5" y1="0" x2="30.5" y2="0" stroke="#0d0d11" stroke-width="1.8"/>
+        <line x1="0" y1="-30.5" x2="0" y2="30.5" stroke="#0d0d11" stroke-width="1.8"/>
+    </g>
+</svg>

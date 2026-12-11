@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 55" fill="none">
+    <!-- McLaren Speedmark / Kiwi Swoosh -->
+    <path d="M 124,11 C 129,5 142,0 155,0 C 146,3 137,10 132,23 C 131,25 130,26 128,26 C 126,26 125,21 125,15 Z" fill="#e02401"/>
+    <!-- McLaren Typography -->
+    <text x="0" y="38" font-family="'Outfit', 'Inter', -apple-system, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="-0.5">McLaren</text>
+</svg>

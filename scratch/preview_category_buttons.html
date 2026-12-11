@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f8fafc; padding: 40px; }
+.card { border-radius: 16px; border: 1px solid #e2e8f0; background: #fff; width: 600px; padding: 24px; }
+.form-control, .form-select { border-color: #cbd5e1; border-radius: 10px; height: 46px; font-size: 0.92rem; }
+.btn-icon-action {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+</style>
+</head>
+<body>
+<div class="card shadow-sm">
+    <!-- Baris 1 -->
+    <div class="row g-3 mb-3">
+        <div class="col-6">
+            <div class="d-flex align-items-center mb-2" style="height: 22px;">
+                <label class="form-label fw-semibold text-dark small mb-0">Nama Model Mobil <span class="text-danger">*</span></label>
+            </div>
+            <input type="text" class="form-control px-3.5 fw-bold text-dark" value="Mercedes-AMG ONE" readonly>
+        </div>
+        <div class="col-6">
+            <div class="d-flex align-items-center mb-2" style="height: 22px;">
+                <label class="form-label fw-semibold text-dark small mb-0">Merk / Brand Pabrikan <span class="text-danger">*</span></label>
+            </div>
+            <input type="text" class="form-control px-3.5 fw-bold text-dark" value="Mercedes-Benz" readonly>
+        </div>
+    </div>
+
+    <!-- Baris 2 -->
+    <div class="row g-3 mb-3">
+        <div class="col-6">
+            <div class="d-flex align-items-center gap-2 mb-2" style="height: 22px;">
+                <label for="selectKat" class="form-label fw-semibold text-dark small mb-0 text-nowrap">
+                    Kategori Koleksi <span class="text-danger">*</span>
+                </label>
+                <div class="d-inline-flex align-items-center gap-1">
+                    <button type="button" class="btn btn-white border btn-icon-action text-danger" style="border-color: #fecaca !important; background: #fffbfb;" title="Hapus / Kelola Kategori">
+                        <i class="bi bi-trash3" style="font-size: 0.68rem;"></i>
+                    </button>
+                    <button type="button" class="btn btn-white border btn-icon-action text-dark" style="border-color: #cbd5e1 !important; background: #ffffff;" title="Tambah Kategori Baru">
+                        <i class="bi bi-plus-lg" style="font-size: 0.7rem;"></i>
+                    </button>
+                </div>
+            </div>
+            <select class="form-select px-3.5 fw-medium text-dark" id="selectKat">
+                <option selected>Hypercar & Limited Edition</option>
+            </select>
+        </div>
+        <div class="col-6">
+            <div class="d-flex align-items-center mb-2" style="height: 22px;">
+                <label class="form-label fw-semibold text-dark small mb-0">Tipe Bodi / Style <span class="text-danger">*</span></label>
+            </div>
+            <input type="text" class="form-control px-3.5 fw-medium text-dark" value="Coupe" readonly>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+    <defs>
+        <!-- Chrome gradients for metallic 3D star -->
+        <linearGradient id="mbRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="25%" stop-color="#d1d5db"/>
+            <stop offset="50%" stop-color="#9ca3af"/>
+            <stop offset="75%" stop-color="#6b7280"/>
+            <stop offset="100%" stop-color="#e5e7eb"/>
+        </linearGradient>
+        <linearGradient id="mbLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#cfd2d6"/>
+        </linearGradient>
+        <linearGradient id="mbMid" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9ca3af"/>
+            <stop offset="100%" stop-color="#6b7280"/>
+        </linearGradient>
+        <linearGradient id="mbDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#4b5563"/>
+            <stop offset="100%" stop-color="#1f2937"/>
+        </linearGradient>
+    </defs>
+    <!-- Outer Chrome Ring -->
+    <circle cx="50" cy="50" r="46" stroke="url(#mbRingGrad)" stroke-width="4.5" fill="none"/>
+    <circle cx="50" cy="50" r="43" stroke="#0a0a0c" stroke-width="2" fill="none"/>
+    <circle cx="50" cy="50" r="41.5" stroke="url(#mbRingGrad)" stroke-width="1" fill="none"/>
+
+    <!-- 3-Pointed Star -->
+    <!-- Top Ray -->
+    <polygon points="50,50 50,6 45,45" fill="url(#mbLight)"/>
+    <polygon points="50,50 50,6 55,45" fill="url(#mbDark)"/>
+    <!-- Bottom Right Ray -->
+    <polygon points="50,50 88,72 57,57" fill="url(#mbLight)"/>
+    <polygon points="50,50 88,72 67,42" fill="url(#mbDark)"/>
+    <!-- Bottom Left Ray -->
+    <polygon points="50,50 12,72 33,42" fill="url(#mbLight)"/>
+    <polygon points="50,50 12,72 43,57" fill="url(#mbDark)"/>
+
+    <!-- Center Hub Highlight -->
+    <circle cx="50" cy="50" r="4.5" fill="url(#mbLight)"/>
+</svg>
