@@ -35,24 +35,60 @@ class User extends Authenticatable
         return strtolower((string) ($this->membership_tier ?? 'regular')) === 'vip';
     }
 
-    public function getAdminRoleAttribute(): string
+    public static function getAdminRolesMap(): array
     {
         $path = storage_path('app/admin_roles.json');
         if (!file_exists($path)) {
-            return 'admin';
+            return [];
         }
-        $roles = json_decode(file_get_contents($path), true) ?? [];
-        return $roles[strtolower($this->email)] ?? 'admin';
+        $decoded = json_decode((string) file_get_contents($path), true);
+        if (!is_array($decoded)) {
+            return [];
+        }
+        $normalized = [];
+        foreach ($decoded as $email => $role) {
+            $normalized[strtolower(trim((string) $email))] = $role === 'admin' ? 'superadmin' : strtolower(trim((string) $role));
+        }
+        return $normalized;
+    }
+
+    public static function saveAdminRolesMap(array $roles): void
+    {
+        $path = storage_path('app/admin_roles.json');
+        $dir = dirname($path);
+        if (!is_dir($dir)) {
+            mkdir($dir, 0755, true);
+        }
+        $clean = [];
+        foreach ($roles as $email => $role) {
+            $e = strtolower(trim((string) $email));
+            $r = strtolower(trim((string) $role));
+            if ($r === 'admin') {
+                $r = 'superadmin';
+            }
+            if ($e !== '' && in_array($r, ['owner', 'superadmin', 'showroom', 'suku_cadang', 'administrasi'], true)) {
+                $clean[$e] = $r;
+            }
+        }
+        file_put_contents($path, json_encode($clean, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    }
+
+    public function getAdminRoleAttribute(): string
+    {
+        $roles = self::getAdminRolesMap();
+        $role = $roles[strtolower(trim((string) $this->email))] ?? 'superadmin';
+        return $role === 'admin' ? 'superadmin' : $role;
     }
 
     public function getAdminRoleLabelAttribute(): string
     {
         return match ($this->admin_role) {
-            'owner'        => 'Owner (Monitoring)',
-            'superadmin'   => 'Superadmin',
-            'administrasi' => 'Administrasi',
-            'suku_cadang'  => 'Suku Cadang',
-            default        => 'Admin Utama',
+            'owner'        => 'Owner / Pemilik',
+            'superadmin'   => 'Super Admin',
+            'showroom'     => 'Admin Showroom',
+            'suku_cadang'  => 'Admin Suku Cadang & Bengkel',
+            'administrasi' => 'Admin Administrasi & Keuangan',
+            default        => 'Super Admin',
         };
     }
 }

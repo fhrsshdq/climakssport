@@ -610,7 +610,7 @@
         </div>
 
         <div class="flex-grow-1 sidebar-scroll py-3">
-            @php $adminRole = auth()->check() ? auth()->user()->admin_role : 'admin'; @endphp
+            @php $adminRole = auth()->check() ? auth()->user()->admin_role : 'superadmin'; @endphp
             <ul class="sidebar-nav">
                 <!-- Dashboard -->
                 <li class="nav-item">
@@ -621,7 +621,7 @@
                 </li>
 
                 <!-- Dropdown Menu Kategori Kendaraan -->
-                @if(in_array($adminRole, ['admin', 'superadmin', 'owner']))
+                @if(in_array($adminRole, ['superadmin', 'showroom']))
                 @php
                     $isKendaraanActive = request()->routeIs('admin.kategori-kendaraan.*') || request()->routeIs('admin.kendaraan.*') || request()->routeIs('admin.brand.*');
                 @endphp
@@ -682,7 +682,7 @@
 
                 @endif
                 <!-- Dropdown Menu Kategori Sparepart (Sama Seperti Kategori Kendaraan) -->
-                @if(in_array($adminRole, ['admin', 'superadmin', 'owner', 'suku_cadang']))
+                @if(in_array($adminRole, ['superadmin', 'suku_cadang']))
                 @php
                     $isSparepartActive = request()->routeIs('admin.kategori-sparepart.*') || request()->routeIs('admin.sparepart.*');
                     $sidebarSparepartKategori = \App\Models\KategoriSparepart::all();
@@ -756,21 +756,24 @@
                 </li>
 
                 @endif
-                <!-- Dropdown Menu Layanan & Operasional (List seperti Kategori Kendaraan) -->
-                @if(in_array($adminRole, ['admin', 'superadmin', 'owner', 'administrasi', 'suku_cadang']))
+                <!-- Dropdown Menu Layanan & Operasional (Dinamis per Role RBAC — disembunyikan untuk Owner) -->
+                @if(in_array($adminRole, ['superadmin', 'showroom', 'suku_cadang', 'administrasi']))
                 @php
-                    $isLayananActive = request()->routeIs('admin.jenis-service.*')
-                        || request()->routeIs('admin.sales.*')
-                        || request()->routeIs('admin.booking-service.*')
-                        || request()->routeIs('admin.test-drive.*');
+                    $canSeeService = in_array($adminRole, ['owner', 'superadmin', 'suku_cadang']);
+                    $canSeeSales = in_array($adminRole, ['owner', 'superadmin', 'administrasi']);
+                    $canSeeTestDrive = in_array($adminRole, ['owner', 'superadmin', 'showroom']);
+
+                    $isLayananActive = ($canSeeService && (request()->routeIs('admin.jenis-service.*') || request()->routeIs('admin.booking-service.*')))
+                        || ($canSeeSales && request()->routeIs('admin.sales.*'))
+                        || ($canSeeTestDrive && request()->routeIs('admin.test-drive.*'));
 
                     $pendingTestDriveCount = 0;
                     $pendingBookingServiceCount = 0;
                     try {
-                        if (\Illuminate\Support\Facades\Schema::hasTable('reservasi_test_drives')) {
+                        if ($canSeeTestDrive && \Illuminate\Support\Facades\Schema::hasTable('reservasi_test_drives')) {
                             $pendingTestDriveCount = \App\Models\ReservasiTestDrive::whereIn('status', ['pending', 'menunggu', 'menunggu konfirmasi', 'Pending', 'Menunggu', 'Menunggu Konfirmasi'])->count();
                         }
-                        if (\Illuminate\Support\Facades\Schema::hasTable('booking_services')) {
+                        if ($canSeeService && \Illuminate\Support\Facades\Schema::hasTable('booking_services')) {
                             $pendingBookingServiceCount = \App\Models\BookingService::whereIn('status', ['pending', 'menunggu', 'menunggu konfirmasi', 'Pending', 'Menunggu', 'Menunggu Konfirmasi'])->count();
                         }
                     } catch (\Throwable $e) {
@@ -803,6 +806,7 @@
                     <!-- Submenu Layanan & Operasional -->
                     <div class="collapse {{ $isLayananActive ? 'show' : '' }}" id="collapseLayananOperasional">
                         <ul class="sidebar-submenu">
+                            @if($canSeeService)
                             <li class="nav-item">
                                 <a href="{{ route('admin.jenis-service.index') }}" 
                                    class="nav-link d-flex align-items-center {{ request()->routeIs('admin.jenis-service.*') ? 'active-sub' : '' }}">
@@ -812,6 +816,8 @@
                                     </span>
                                 </a>
                             </li>
+                            @endif
+                            @if($canSeeSales)
                             <li class="nav-item">
                                 <a href="{{ route('admin.sales.index') }}" 
                                    class="nav-link d-flex align-items-center {{ request()->routeIs('admin.sales.*') ? 'active-sub' : '' }}">
@@ -821,6 +827,8 @@
                                     </span>
                                 </a>
                             </li>
+                            @endif
+                            @if($canSeeService)
                             <li class="nav-item">
                                 <a href="{{ route('admin.booking-service.index') }}" 
                                    class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('admin.booking-service.*') ? 'active-sub' : '' }}">
@@ -835,6 +843,8 @@
                                     @endif
                                 </a>
                             </li>
+                            @endif
+                            @if($canSeeTestDrive)
                             <li class="nav-item">
                                 <a href="{{ route('admin.test-drive.index') }}" 
                                    class="nav-link d-flex align-items-center justify-content-between {{ request()->routeIs('admin.test-drive.*') ? 'active-sub' : '' }}">
@@ -849,13 +859,24 @@
                                     @endif
                                 </a>
                             </li>
+                            @endif
                         </ul>
                     </div>
                 </li>
 
                 <!-- Dropdown Menu Transaksi & User (List seperti Kategori Kendaraan) -->
                 @endif
-                @if(in_array($adminRole, ['admin', 'superadmin', 'owner', 'administrasi']))
+                <!-- Menu Khusus Owner: Laporan Transaksi (Tampil di Bawah Grafik Dashboard) -->
+                @if($adminRole === 'owner')
+                <li class="nav-item">
+                    <a href="{{ route('admin.dashboard', ['laporan' => 1]) }}" class="nav-link {{ (request()->routeIs('admin.dashboard') && request()->boolean('laporan')) ? 'active' : '' }}">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <span>Laporan Transaksi</span>
+                    </a>
+                </li>
+                @endif
+
+                @if(in_array($adminRole, ['superadmin', 'administrasi']))
                 @php
                     $isTransaksiActive = request()->routeIs('admin.transaksi.*') || request()->routeIs('admin.customer.*');
                     $pendingTransaksiCount = 0;
@@ -923,11 +944,11 @@
             </ul>
         </div>
 
-        <!-- Sidebar Bottom Footer (Kelola Admin - Like in reference image) -->
-        @if(in_array($adminRole, ['admin', 'superadmin']))
+        <!-- Sidebar Bottom Footer (Kelola Admin — Khusus Owner & Superadmin) -->
+        @if(in_array($adminRole, ['owner', 'superadmin']))
         <div class="sidebar-footer p-3 border-top mt-auto" style="background-color: var(--sidebar-bg); border-color: var(--sidebar-border) !important;">
-            <a href="{{ route('admin.sales.index') }}" class="d-flex align-items-center gap-2 text-decoration-none text-dark fw-bold" style="font-size: 0.85rem;">
-                <i class="bi bi-people-fill fs-5 text-secondary"></i>
+            <a href="{{ route('admin.kelola-admin.index') }}" class="d-flex align-items-center gap-2 text-decoration-none {{ request()->routeIs('admin.kelola-admin.*') ? 'text-danger' : 'text-dark' }} fw-bold" style="font-size: 0.85rem;">
+                <i class="bi bi-shield-lock-fill fs-5 {{ request()->routeIs('admin.kelola-admin.*') ? 'text-danger' : 'text-secondary' }}"></i>
                 <span>Kelola Admin</span>
             </a>
         </div>
@@ -936,7 +957,7 @@
 
     <!-- Main Content Wrapper -->
     <div class="main-wrapper">
-        @if($adminRole === 'owner')
+        @if($adminRole === 'owner' && !request()->routeIs('admin.kelola-admin.*'))
             <style>
                 .main-wrapper form button[type="submit"],
                 .main-wrapper a[href*="/create"],
@@ -946,10 +967,6 @@
                     display: none !important;
                 }
             </style>
-            <div class="alert alert-info border-0 rounded-0 mb-0 py-2 px-4 d-flex align-items-center gap-2 small fw-semibold" style="background: #eff6ff; color: #1e40af; border-bottom: 1px solid #bfdbfe !important;">
-                <i class="bi bi-eye-fill"></i>
-                <span>Mode Monitoring (Owner) — Anda login sebagai Owner dengan akses hanya lihat data (Read-Only).</span>
-            </div>
         @endif
         <!-- Top Navbar -->
         <header class="topbar">
@@ -966,13 +983,17 @@
                 $txPendingStatuses = ['Menunggu Verifikasi Admin', 'Menunggu Verifikasi', 'Pending', 'pending', 'menunggu', 'menunggu verifikasi', 'menunggu verifikasi admin'];
                 $opPendingStatuses = ['Pending', 'Menunggu', 'Menunggu Konfirmasi', 'pending', 'menunggu', 'menunggu konfirmasi'];
 
-                $radarTxCount = $pendingTransaksiCount ?? 0;
-                $radarTdCount = $pendingTestDriveCount ?? 0;
-                $radarBkCount = $pendingBookingServiceCount ?? 0;
+                $radarAllowTx = in_array($adminRole, ['owner', 'superadmin', 'administrasi']);
+                $radarAllowTd = in_array($adminRole, ['owner', 'superadmin', 'showroom']);
+                $radarAllowBk = in_array($adminRole, ['owner', 'superadmin', 'suku_cadang']);
+
+                $radarTxCount = $radarAllowTx ? ($pendingTransaksiCount ?? 0) : 0;
+                $radarTdCount = $radarAllowTd ? ($pendingTestDriveCount ?? 0) : 0;
+                $radarBkCount = $radarAllowBk ? ($pendingBookingServiceCount ?? 0) : 0;
                 $adminPendingQueue = collect();
 
                 try {
-                    if (\Illuminate\Support\Facades\Schema::hasTable('transaksis')) {
+                    if ($radarAllowTx && \Illuminate\Support\Facades\Schema::hasTable('transaksis')) {
                         if (!isset($pendingTransaksiCount)) {
                             $radarTxCount = \App\Models\Transaksi::whereIn('status', $txPendingStatuses)->count();
                         }
@@ -1002,7 +1023,7 @@
                         }
                     }
 
-                    if (\Illuminate\Support\Facades\Schema::hasTable('reservasi_test_drives')) {
+                    if ($radarAllowTd && \Illuminate\Support\Facades\Schema::hasTable('reservasi_test_drives')) {
                         if (!isset($pendingTestDriveCount)) {
                             $radarTdCount = \App\Models\ReservasiTestDrive::whereIn('status', $opPendingStatuses)->count();
                         }
@@ -1028,7 +1049,7 @@
                         }
                     }
 
-                    if (\Illuminate\Support\Facades\Schema::hasTable('booking_services')) {
+                    if ($radarAllowBk && \Illuminate\Support\Facades\Schema::hasTable('booking_services')) {
                         if (!isset($pendingBookingServiceCount)) {
                             $radarBkCount = \App\Models\BookingService::whereIn('status', $opPendingStatuses)->count();
                         }
@@ -1059,6 +1080,7 @@
                 $totalAdminPendingCount = $radarTxCount + $radarTdCount + $radarBkCount;
             @endphp
             <div class="d-flex align-items-center gap-3">
+                @if($adminRole !== 'owner')
                 <!-- Dropdown Radar Antrean Menunggu Tindakan (Lintas Modul) -->
                 <div class="dropdown">
                     <button type="button"
@@ -1113,6 +1135,7 @@
                         </div>
                     </div>
                 </div>
+                @endif
 
                 <div class="dropdown user-dropdown">
                     <a href="#" class="dropdown-toggle" data-bs-toggle="dropdown">

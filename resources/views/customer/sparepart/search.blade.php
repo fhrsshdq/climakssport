@@ -437,21 +437,47 @@
                                             Rp {{ number_format($item->price ?? 0, 0, ',', '.') }}
                                         </div>
 
-                                        @auth('customer')
-                                            <button type="button"
-                                                    class="btn btn-dark w-100 fw-semibold py-2"
-                                                    style="border-radius: 8px; font-size: 0.85rem;"
-                                                    onclick="openBuyModal({{ $item->id }}, @js($item->name), {{ (int) ($item->price ?? 0) }}, {{ max(1, (int) ($item->stock ?? 1)) }})">
-                                                Buy
-                                            </button>
-                                        @else
-                                            <button type="button"
-                                                    class="btn btn-dark w-100 fw-semibold py-2"
-                                                    style="border-radius: 8px; font-size: 0.85rem;"
-                                                    onclick="requireCustomerAuth('membeli & checkout Sparepart')">
-                                                <i class="fa-solid fa-lock me-1"></i> Buy
-                                            </button>
-                                        @endauth
+                                        @php
+                                            $spDetailPayload = [
+                                                'id'          => $item->id,
+                                                'name'        => $item->name,
+                                                'category'    => strtoupper($item->kategori->name ?? $catInfo['title'] ?? 'SPAREPART'),
+                                                'sku'         => $item->sku ?? '-',
+                                                'price'       => (int) ($item->price ?? 0),
+                                                'stock'       => (int) ($item->stock ?? 0),
+                                                'image'       => $item->image ? asset('storage/' . $item->image) : '',
+                                                'description' => $item->description ?: 'Suku cadang resmi kualitas OEM / performa tinggi yang tersedia di CLIMAX SPORT Indonesia.',
+                                            ];
+                                        @endphp
+                                        <div class="d-flex gap-2">
+                                            <a href="{{ route('sparepart.show', $item->id) }}"
+                                               class="btn btn-outline-dark fw-semibold py-2 px-3 flex-shrink-0 text-decoration-none d-inline-flex align-items-center justify-content-center"
+                                               style="border-radius: 8px; font-size: 0.85rem; min-width: 96px;">
+                                                Detail
+                                            </a>
+
+                                            @auth('customer')
+                                                @if((int) ($item->stock ?? 0) > 0)
+                                                    <button type="button"
+                                                            class="btn btn-dark flex-grow-1 fw-semibold py-2"
+                                                            style="border-radius: 8px; font-size: 0.85rem;"
+                                                            onclick='openBuyModal(@json($spDetailPayload))'>
+                                                        Buy
+                                                    </button>
+                                                @else
+                                                    <button type="button" class="btn btn-secondary flex-grow-1 fw-semibold py-2" style="border-radius: 8px; font-size: 0.85rem;" disabled>
+                                                        Stok Habis
+                                                    </button>
+                                                @endif
+                                            @else
+                                                <button type="button"
+                                                        class="btn btn-dark flex-grow-1 fw-semibold py-2"
+                                                        style="border-radius: 8px; font-size: 0.85rem;"
+                                                        onclick="requireCustomerAuth('membeli & checkout Sparepart')">
+                                                    <i class="fa-solid fa-lock me-1"></i> Buy
+                                                </button>
+                                            @endauth
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -479,85 +505,5 @@
     </div>
 </div>
 
-@auth('customer')
-@push('modals')
-<!-- Modal Checkout / Buy Sparepart (Unified Quiet-Luxury Style) -->
-<div class="modal fade cs-lux-modal" id="buySparepartModal" tabindex="-1" aria-hidden="true" style="z-index: 99999; overflow-y: auto;">
-    <div class="modal-dialog modal-dialog-centered" style="z-index: 100000; position: relative;">
-        <form action="{{ route('sparepart.buy') }}" method="POST" class="modal-content position-relative">
-            @csrf
-            <div class="cs-lux-modal-accent"></div>
-            <input type="hidden" name="sparepart_id" id="buySparepartId">
-
-            <div class="modal-header">
-                <div>
-                    <span class="cs-lux-pill">CLIMAX SPORT &bull; SPAREPART ORDER</span>
-                    <h5 class="cs-lux-title mb-0" style="font-size: 1.15rem;">CHECKOUT SPAREPART</h5>
-                </div>
-                <button type="button" class="btn-close btn-close-white shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-
-            <div class="modal-body">
-                <div class="cs-lux-card mb-3">
-                    <div class="fw-semibold" id="buyProductName" style="color: #F5F5F7; font-size: 0.96rem;">-</div>
-                    <div class="font-monospace mt-1" id="buyProductPrice" style="color: #C8A96E; font-size: 0.86rem;">Rp 0</div>
-                </div>
-
-                @php
-                    $loggedCustomer = auth('customer')->user();
-                @endphp
-                <div class="cs-lux-card mb-3">
-                    <div class="fw-semibold" style="color: #F5F5F7; font-size: 0.86rem;">{{ $loggedCustomer->name }}</div>
-                    <div class="font-monospace" style="color: #8E8E93; font-size: 0.74rem;">{{ $loggedCustomer->phone ?? '-' }} &middot; {{ $loggedCustomer->email }}</div>
-                </div>
-
-                <div class="row g-3 mb-3">
-                    <div class="col-4">
-                        <label class="cs-lux-label" for="buyQty">JUMLAH <span class="req">*</span></label>
-                        <input type="number" name="qty" id="buyQty" class="form-control cs-lux-input" value="1" min="1" required oninput="updateBuyTotal()">
-                    </div>
-                    <div class="col-8">
-                        <label class="cs-lux-label">TOTAL PEMBAYARAN</label>
-                        <input type="text" id="buyTotalDisplay" class="form-control cs-lux-input font-monospace fw-semibold" style="color: #C8A96E !important;" readonly>
-                    </div>
-                </div>
-
-                <div class="mb-4">
-                    <label class="cs-lux-label" for="buyPaymentMethod">METODE PEMBAYARAN <span class="req">*</span></label>
-                    <select name="payment_method" id="buyPaymentMethod" class="form-select cs-lux-input" required>
-                        <option value="BCA Virtual Account">BCA Virtual Account</option>
-                        <option value="Transfer Bank">Transfer Bank</option>
-                        <option value="QRIS">QRIS</option>
-                        <option value="Bayar di Showroom">Bayar di Showroom</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="cs-lux-btn-primary">
-                    BUAT INVOICE PEMBAYARAN
-                </button>
-            </div>
-        </form>
-    </div>
-</div>
-@endpush
-
-<script>
-    let currentBuyPrice = 0;
-    function openBuyModal(id, name, price, maxStock) {
-        currentBuyPrice = price;
-        document.getElementById('buySparepartId').value = id;
-        document.getElementById('buyProductName').textContent = name;
-        document.getElementById('buyProductPrice').textContent = 'Rp ' + price.toLocaleString('id-ID');
-        const qtyEl = document.getElementById('buyQty');
-        qtyEl.value = 1;
-        qtyEl.max = maxStock;
-        updateBuyTotal();
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('buySparepartModal')).show();
-    }
-    function updateBuyTotal() {
-        const qty = Math.max(1, parseInt(document.getElementById('buyQty').value || '1', 10));
-        document.getElementById('buyTotalDisplay').value = 'Rp ' + (currentBuyPrice * qty).toLocaleString('id-ID');
-    }
-</script>
-@endauth
+@include('customer.partials.sparepart_checkout_modal')
 @endsection

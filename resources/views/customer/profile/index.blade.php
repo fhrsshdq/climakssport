@@ -66,17 +66,20 @@
 
                             <!-- Contact Meta -->
                             <div class="d-flex align-items-center gap-4 text-white-50 flex-wrap profile-contact-meta">
-                                <span class="d-inline-flex align-items-center">
-                                    <i class="fa-regular fa-envelope me-2 text-info"></i>{{ $customer->email }}
+                                <span class="d-inline-flex align-items-center gap-2">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                    <span>{{ $customer->email }}</span>
                                 </span>
                                 @if($customer->phone)
-                                    <span class="d-inline-flex align-items-center">
-                                        <i class="fa-solid fa-phone me-2 text-success"></i>{{ $customer->phone }}
+                                    <span class="d-inline-flex align-items-center gap-2">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                        <span>{{ $customer->phone }}</span>
                                     </span>
                                 @endif
                                 @if($customer->address)
-                                    <span class="d-inline-flex align-items-center text-truncate" style="max-width: 280px;">
-                                        <i class="fa-solid fa-location-dot me-2 text-danger"></i>{{ $customer->address }}
+                                    <span class="d-inline-flex align-items-center gap-2 text-truncate" style="max-width: 280px;">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        <span class="text-truncate">{{ $customer->address }}</span>
                                     </span>
                                 @endif
                             </div>
@@ -135,7 +138,7 @@
             <div class="col-6 col-lg-3">
                 <div class="profile-stat-box">
                     <div class="stat-icon-wrap">
-                        <i class="fa-solid {{ $stats['is_vip'] ? 'fa-crown text-warning' : 'fa-shield-halved' }}"></i>
+                        <i class="fa-solid {{ $stats['is_vip'] ? 'fa-crown' : 'fa-shield-halved' }}" style="color: #e4e4e7;"></i>
                     </div>
                     <div class="stat-info-wrap">
                         <div class="stat-count stat-vip-title">{{ $stats['is_vip'] ? 'VIP CLIENT' : 'REGULAR' }}</div>
@@ -356,27 +359,35 @@
                                 @foreach($upcomingConciergeTop2 as $upItem)
                                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 p-3 rounded-3 mb-2" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);">
                                         <div class="d-flex align-items-center gap-3">
-                                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px; background: {{ $upItem->is_vip ? 'rgba(200, 169, 110, 0.14)' : 'rgba(255, 255, 255, 0.06)' }}; border: 1px solid {{ $upItem->is_vip ? 'rgba(200, 169, 110, 0.35)' : 'rgba(255, 255, 255, 0.14)' }}; color: {{ $upItem->is_vip ? '#C8A96E' : '#e2e8f0' }};">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 44px; height: 44px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #e4e4e7;">
                                                 <i class="fa-solid {{ $upItem->kind === 'service' ? 'fa-screwdriver-wrench' : ($upItem->is_vip ? 'fa-crown' : 'fa-calendar-check') }}"></i>
                                             </div>
                                             <div>
                                                 <div class="text-white fw-bold font-outfit" style="font-size: 1.02rem;">
                                                     {{ $upItem->title }}
                                                 </div>
-                                                <div class="text-white-50 font-monospace small">
-                                                    <i class="fa-regular fa-calendar me-1"></i>{{ $upItem->date->translatedFormat('d F Y') }}
-                                                    @if($upItem->time) &bull; {{ $upItem->time }} @endif
-                                                    @if($upItem->location) &bull; <i class="fa-solid fa-location-dot me-1"></i>{{ $upItem->location }} @endif
+                                                <div class="text-white-50 font-monospace small d-flex align-items-center flex-wrap gap-2 mt-0.5">
+                                                    <span class="d-inline-flex align-items-center gap-1.5">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                        {{ $upItem->date->translatedFormat('d F Y') }}@if($upItem->time) &bull; {{ $upItem->time }} @endif
+                                                    </span>
+                                                    @if($upItem->location)
+                                                        <span class="d-inline-flex align-items-center gap-1">
+                                                            &bull;
+                                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                                            {{ $upItem->location }}
+                                                        </span>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>
                                         <div>
                                             @if(in_array($upItem->status, ['approved', 'disetujui', 'confirmed', 'dikonfirmasi']))
-                                                <span class="badge bg-success bg-opacity-25 text-success font-monospace px-3 py-2">DISETUJUI</span>
+                                                <span class="mono-pill px-3 py-1.5"><span class="mono-dot-active"></span>DISETUJUI</span>
                                             @elseif(in_array($upItem->status, ['proses', 'diproses', 'in_progress', 'pengerjaan']))
-                                                <span class="badge bg-primary bg-opacity-25 text-info font-monospace px-3 py-2">DIPROSES</span>
+                                                <span class="mono-pill px-3 py-1.5"><span class="mono-dot-silver"></span>DIPROSES</span>
                                             @else
-                                                <span class="badge bg-warning bg-opacity-25 text-warning font-monospace px-3 py-2">MENUNGGU KONFIRMASI</span>
+                                                <span class="mono-pill px-3 py-1.5"><span class="mono-dot-silver"></span>MENUNGGU KONFIRMASI</span>
                                             @endif
                                         </div>
                                     </div>
@@ -388,8 +399,9 @@
                         <div class="profile-card p-4 mb-4">
                             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-3 border-bottom border-white border-opacity-10">
                                 <div>
-                                    <span class="badge font-monospace text-uppercase mb-1" style="background: rgba(250, 204, 21, 0.14); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.3); font-size: 0.64rem; letter-spacing: 0.1em;">
-                                        <i class="fa-solid fa-file-invoice-dollar me-1"></i>OFFICIAL VEHICLE INVOICES
+                                    <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                        OFFICIAL VEHICLE INVOICES
                                     </span>
                                     <h5 class="text-white fw-bold mb-0 font-outfit">Riwayat Transaksi &amp; Invoice Unit</h5>
                                 </div>
@@ -409,7 +421,7 @@
                                             $paidFormatted = 'Rp ' . number_format($tx->total_amount ?? 0, 0, ',', '.');
                                             $rem90Formatted = 'Rp ' . number_format($item->remaining_90_amount, 0, ',', '.');
                                         @endphp
-                                        <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09);">
+                                        <div class="p-3 rounded-3 overflow-hidden" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09);">
                                             <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
                                                 <div class="d-flex align-items-center gap-3 min-w-0">
                                                     @if($car)
@@ -425,18 +437,18 @@
                                                         <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
                                                             <span class="font-monospace fw-bold text-white" style="font-size: 0.78rem;">#{{ $tx->invoice_number }}</span>
                                                             @if($item->purchase_type === 'booking_fee')
-                                                                <span class="badge font-monospace" style="background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.64rem;">Booking Fee 10%</span>
+                                                                <span class="mono-pill">Booking Fee 10%</span>
                                                             @elseif($item->purchase_type === 'settlement_90')
-                                                                <span class="badge font-monospace" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.64rem;">Pelunasan Sisa 90%</span>
+                                                                <span class="mono-pill">Pelunasan Sisa 90%</span>
                                                             @else
-                                                                <span class="badge font-monospace" style="background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.64rem;">Full Payment 100%</span>
+                                                                <span class="mono-pill">Full Payment 100%</span>
                                                             @endif
                                                             @if($item->is_paid)
-                                                                <span class="badge bg-success bg-opacity-25 text-success font-monospace" style="font-size: 0.64rem;">LUNAS</span>
+                                                                <span class="mono-pill"><span class="mono-dot-active"></span>LUNAS</span>
                                                             @elseif($statusLower === 'dibatalkan')
-                                                                <span class="badge bg-danger bg-opacity-25 text-danger font-monospace" style="font-size: 0.64rem;">DIBATALKAN</span>
+                                                                <span class="mono-pill"><span class="mono-dot-silver"></span>DIBATALKAN</span>
                                                             @else
-                                                                <span class="badge bg-warning bg-opacity-25 text-warning font-monospace" style="font-size: 0.64rem;">PENDING</span>
+                                                                <span class="mono-pill"><span class="mono-dot-silver"></span>PENDING</span>
                                                             @endif
                                                         </div>
                                                         <div class="text-white fw-bold font-outfit text-truncate" style="font-size: 0.98rem;">
@@ -450,18 +462,20 @@
                                                 </div>
 
                                                 <div class="d-flex flex-wrap align-items-center gap-2">
-                                                    <a href="{{ route('car.invoice', $tx->invoice_number) }}" class="btn btn-sm btn-outline-light font-monospace px-3 py-1.5" style="font-size: 0.72rem; border-radius: 8px; border-color: rgba(255,255,255,0.25);">
-                                                        <i class="fa-solid fa-file-invoice me-1"></i>Lihat / Cetak Invoice
+                                                    <a href="{{ route('car.invoice', $tx->invoice_number) }}" class="btn btn-sm mono-btn-secondary font-monospace px-3 py-1.5 d-inline-flex align-items-center gap-1.5" style="font-size: 0.72rem;">
+                                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                                                        <span>Lihat / Cetak Invoice</span>
                                                     </a>
                                                     @if($item->needs_settlement_90 && $car)
                                                         @if($item->pending_settlement_tx)
-                                                            <a href="{{ route('car.invoice', $item->pending_settlement_tx->invoice_number) }}" class="btn btn-sm font-monospace fw-bold px-3 py-1.5" style="background: linear-gradient(135deg, #facc15, #eab308); color: #09090b; font-size: 0.72rem; border-radius: 8px; border: none;">
-                                                                <i class="fa-solid fa-bolt me-1"></i>Bayar Sisa 90%
+                                                            <a href="{{ route('car.invoice', $item->pending_settlement_tx->invoice_number) }}" class="btn btn-sm mono-btn-primary font-monospace px-3 py-1.5 d-inline-flex align-items-center gap-1.5" style="font-size: 0.72rem;">
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                                                <span>Bayar Sisa 90%</span>
                                                             </a>
                                                         @else
                                                             <button type="button"
-                                                                    class="btn btn-sm font-monospace fw-bold px-3 py-1.5"
-                                                                    style="background: linear-gradient(135deg, #facc15, #eab308); color: #09090b; font-size: 0.72rem; border-radius: 8px; border: none;"
+                                                                    class="btn btn-sm mono-btn-primary font-monospace px-3 py-1.5 d-inline-flex align-items-center gap-1.5"
+                                                                    style="font-size: 0.72rem;"
                                                                     data-car-id="{{ $car->id }}"
                                                                     data-car-name="{{ \App\Models\Transaksi::formatVehicleName($car) }}"
                                                                     data-car-year="{{ $car->year ?? '' }}"
@@ -471,7 +485,8 @@
                                                                     data-remaining="{{ $rem90Formatted }}"
                                                                     data-ref-invoice="{{ $tx->invoice_number }}"
                                                                     onclick="openDashboardSettlementModal(this)">
-                                                                <i class="fa-solid fa-circle-check me-1"></i>Lunasi Sisa 90%
+                                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                                                <span>Lunasi Sisa 90%</span>
                                                             </button>
                                                         @endif
                                                     @endif
@@ -479,12 +494,12 @@
                                             </div>
 
                                             @if($item->needs_settlement_90 && $car)
-                                                <div class="mt-2.5 pt-2.5 border-top border-white border-opacity-10 d-flex flex-wrap align-items-center justify-content-between gap-2 small">
-                                                    <span class="text-warning">
-                                                        <i class="fa-solid fa-circle-info me-1"></i>Booking Fee 10% telah lunas. Sisa tagihan pelunasan 90%:
-                                                        <strong class="font-monospace text-white">Rp {{ number_format($item->remaining_90_amount, 0, ',', '.') }}</strong>
+                                                <div class="mono-info-bar d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                                                    <span class="d-inline-flex align-items-center gap-1.5">
+                                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                                        <span>Booking Fee 10% telah lunas. Sisa tagihan pelunasan 90%: <strong class="font-monospace text-white fw-semibold">Rp {{ number_format($item->remaining_90_amount, 0, ',', '.') }}</strong></span>
                                                     </span>
-                                                    <a href="{{ route('car.show', $car->id) }}" class="text-info text-decoration-none font-monospace" style="font-size: 0.72rem;">
+                                                    <a href="{{ route('car.show', $car->id) }}" class="profile-see-all-link font-monospace" style="font-size: 0.72rem;">
                                                         Buka Detail Unit &rarr;
                                                     </a>
                                                 </div>
@@ -495,7 +510,7 @@
                             @else
                                 <div class="text-center py-4 text-white-50 small">
                                     Belum ada transaksi pembelian atau reservasi unit kendaraan.
-                                    <a href="{{ route('home') }}#collection" class="text-warning text-decoration-none ms-1 fw-semibold">
+                                    <a href="{{ route('home') }}#collection" class="profile-see-all-link ms-1">
                                         Jelajahi Koleksi Supercar &rarr;
                                     </a>
                                 </div>
@@ -538,7 +553,8 @@
                                                         {{ \Carbon\Carbon::parse($bk->schedule_date)->translatedFormat('d M Y') }}
                                                     </td>
                                                     <td>
-                                                        <span class="badge bg-secondary bg-opacity-30 text-white font-monospace text-uppercase" style="font-size: 0.65rem;">
+                                                        <span class="mono-pill text-uppercase">
+                                                            <span class="{{ in_array(strtolower((string)($bk->status ?? '')), ['selesai', 'dikonfirmasi', 'confirmed', 'completed']) ? 'mono-dot-active' : 'mono-dot-silver' }}"></span>
                                                             {{ $bk->status ?? 'Menunggu' }}
                                                         </span>
                                                     </td>
@@ -550,7 +566,7 @@
                             @else
                                 <div class="text-center py-4 text-white-50 small">
                                     Belum ada booking perawatan supercar.
-                                    <a href="{{ route('service.index') }}" class="btn btn-link text-info text-decoration-none p-0 ms-1">
+                                    <a href="{{ route('service.index') }}" class="profile-see-all-link ms-1">
                                         Reservasi Servis &rarr;
                                     </a>
                                 </div>
@@ -567,14 +583,14 @@
                 <div class="profile-card p-4">
                     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3 border-bottom border-white border-opacity-10 pb-3">
                         <div>
-                            <span class="badge font-monospace text-uppercase mb-1" style="background: rgba(250, 204, 21, 0.16); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.35); font-size: 0.65rem; letter-spacing: 1px;">
+                            <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
                                 PERMANENT DIGITAL INVOICE ARCHIVE
                             </span>
                             <h4 class="text-white fw-bold font-outfit mb-0">Riwayat Transaksi &amp; Invoice Unit</h4>
                             <p class="text-white-50 small mb-0 mt-1">Semua bukti reservasi Booking Fee 10%, Pelunasan Sisa 90%, dan pembelian penuh unit tersimpan permanen di akun Anda.</p>
                         </div>
-                        <a href="{{ route('home') }}#collection" class="btn btn-outline-light btn-sm font-monospace text-uppercase px-3 py-2" style="border-radius: 8px; border-color: rgba(255,255,255,0.22);">
-                            <i class="fa-solid fa-car me-1.5"></i>Eksplorasi Unit
+                        <a href="{{ route('home') }}#collection" class="btn btn-sm mono-btn-secondary font-monospace text-uppercase px-3 py-2">
+                            Eksplorasi Unit &rarr;
                         </a>
                     </div>
 
@@ -627,8 +643,8 @@
                                                                 {{ $car->year }} &bull; OTR Rp {{ number_format($item->otr_price, 0, ',', '.') }}
                                                             </div>
                                                             @if($item->is_unit_fully_paid)
-                                                                <span class="badge mt-1 font-monospace" style="background: rgba(16, 185, 129, 0.14); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.32); font-size: 0.6rem;">
-                                                                    <i class="fa-solid fa-badge-check me-1"></i>UNIT LUNAS 100%
+                                                                <span class="mono-pill mt-1" style="font-size: 0.6rem;">
+                                                                    <span class="mono-dot-active"></span>UNIT LUNAS 100%
                                                                 </span>
                                                             @endif
                                                         </div>
@@ -641,22 +657,16 @@
                                             </td>
                                             <td>
                                                 @if($item->purchase_type === 'booking_fee')
-                                                    <span class="badge font-monospace px-2.5 py-1.5" style="background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); font-size: 0.68rem;">
-                                                        Booking Fee 10%
-                                                    </span>
+                                                    <span class="mono-pill">Booking Fee 10%</span>
                                                 @elseif($item->purchase_type === 'settlement_90')
-                                                    <span class="badge font-monospace px-2.5 py-1.5" style="background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); font-size: 0.68rem;">
-                                                        Pelunasan Sisa 90%
-                                                    </span>
+                                                    <span class="mono-pill">Pelunasan Sisa 90%</span>
                                                 @else
-                                                    <span class="badge font-monospace px-2.5 py-1.5" style="background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); font-size: 0.68rem;">
-                                                        Full Payment 100%
-                                                    </span>
+                                                    <span class="mono-pill">Full Payment 100%</span>
                                                 @endif
 
                                                 @if($item->needs_settlement_90 && $car)
-                                                    <div class="mt-1.5 font-monospace" style="font-size: 0.7rem; color: #fde047;">
-                                                        Sisa 90%: Rp {{ number_format($item->remaining_90_amount, 0, ',', '.') }}
+                                                    <div class="mt-1.5 font-monospace" style="font-size: 0.7rem; color: #a1a1aa;">
+                                                        Sisa 90%: <strong class="text-white">Rp {{ number_format($item->remaining_90_amount, 0, ',', '.') }}</strong>
                                                     </div>
                                                 @endif
                                             </td>
@@ -670,33 +680,29 @@
                                             </td>
                                             <td>
                                                 @if($item->is_paid)
-                                                    <span class="badge bg-success bg-opacity-25 text-success font-monospace px-2.5 py-1.5" style="font-size: 0.68rem;">
-                                                        <i class="fa-solid fa-circle-check me-1"></i>LUNAS
-                                                    </span>
+                                                    <span class="mono-pill"><span class="mono-dot-active"></span>LUNAS</span>
                                                 @elseif($statusLower === 'dibatalkan')
-                                                    <span class="badge bg-danger bg-opacity-25 text-danger font-monospace px-2.5 py-1.5" style="font-size: 0.68rem;">
-                                                        <i class="fa-solid fa-circle-xmark me-1"></i>DIBATALKAN
-                                                    </span>
+                                                    <span class="mono-pill"><span class="mono-dot-silver"></span>DIBATALKAN</span>
                                                 @else
-                                                    <span class="badge bg-warning bg-opacity-25 text-warning font-monospace px-2.5 py-1.5" style="font-size: 0.68rem;">
-                                                        <i class="fa-solid fa-clock me-1"></i>PENDING
-                                                    </span>
+                                                    <span class="mono-pill"><span class="mono-dot-silver"></span>PENDING</span>
                                                 @endif
                                             </td>
                                             <td class="text-end svc-rc-val" style="color:#F5F5F7 !important;">
                                                 <div class="d-inline-flex flex-column flex-sm-row align-items-end justify-content-end gap-2">
-                                                    <a href="{{ route('car.invoice', $tx->invoice_number) }}" class="btn btn-sm btn-outline-light font-monospace px-2.5 py-1.5" style="font-size: 0.7rem; border-radius: 7px; border-color: rgba(255,255,255,0.25);">
-                                                        <i class="fa-solid fa-print me-1"></i>Lihat / Cetak Invoice
+                                                    <a href="{{ route('car.invoice', $tx->invoice_number) }}" class="btn btn-sm mono-btn-secondary font-monospace px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5" style="font-size: 0.7rem;">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                                        <span>Lihat / Cetak Invoice</span>
                                                     </a>
                                                     @if($item->needs_settlement_90 && $car)
                                                         @if($item->pending_settlement_tx)
-                                                            <a href="{{ route('car.invoice', $item->pending_settlement_tx->invoice_number) }}" class="btn btn-sm font-monospace fw-bold px-2.5 py-1.5" style="background: linear-gradient(135deg, #facc15, #eab308); color: #09090b; font-size: 0.7rem; border-radius: 7px; border: none;">
-                                                                <i class="fa-solid fa-bolt me-1"></i>Bayar Sisa 90%
+                                                            <a href="{{ route('car.invoice', $item->pending_settlement_tx->invoice_number) }}" class="btn btn-sm mono-btn-primary font-monospace px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5" style="font-size: 0.7rem;">
+                                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                                                <span>Bayar Sisa 90%</span>
                                                             </a>
                                                         @else
                                                             <button type="button"
-                                                                    class="btn btn-sm font-monospace fw-bold px-2.5 py-1.5"
-                                                                    style="background: linear-gradient(135deg, #facc15, #eab308); color: #09090b; font-size: 0.7rem; border-radius: 7px; border: none;"
+                                                                    class="btn btn-sm mono-btn-primary font-monospace px-2.5 py-1.5 d-inline-flex align-items-center gap-1.5"
+                                                                    style="font-size: 0.7rem;"
                                                                     data-car-id="{{ $car->id }}"
                                                                     data-car-name="{{ \App\Models\Transaksi::formatVehicleName($car) }}"
                                                                     data-car-year="{{ $car->year ?? '' }}"
@@ -706,7 +712,8 @@
                                                                     data-remaining="{{ $rem90Formatted }}"
                                                                     data-ref-invoice="{{ $tx->invoice_number }}"
                                                                     onclick="openDashboardSettlementModal(this)">
-                                                                <i class="fa-solid fa-circle-check me-1"></i>Lunasi Sisa 90%
+                                                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                                                <span>Lunasi Sisa 90%</span>
                                                             </button>
                                                         @endif
                                                     @endif
@@ -719,15 +726,15 @@
                         </div>
                     @else
                         <div class="text-center py-5">
-                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);">
-                                <i class="fa-solid fa-file-invoice-dollar text-warning" style="font-size: 1.6rem;"></i>
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #a1a1aa;">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                             </div>
                             <h5 class="text-white fw-bold font-outfit">Belum Ada Riwayat Transaksi Unit</h5>
                             <p class="text-white-50 small mx-auto mb-4" style="max-width: 390px;">
                                 Anda belum melakukan reservasi Booking Fee 10% maupun pembelian unit supercar. Pilih unit impian Anda untuk membuat invoice digital resmi.
                             </p>
-                            <a href="{{ route('home') }}#collection" class="btn btn-warning px-4 py-2 font-monospace text-uppercase text-dark fw-bold" style="font-size: 0.8rem; border-radius: 8px;">
-                                <i class="fa-solid fa-car me-1.5"></i>Jelajahi Koleksi Supercar
+                            <a href="{{ route('home') }}#collection" class="btn mono-btn-primary px-4 py-2 font-monospace text-uppercase" style="font-size: 0.78rem;">
+                                Jelajahi Koleksi Supercar
                             </a>
                         </div>
                     @endif
@@ -741,17 +748,17 @@
                 <div class="profile-card p-4">
                     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3 border-bottom border-white border-opacity-10 pb-3">
                         <div>
-                            <span class="badge font-monospace text-uppercase mb-1" style="background: rgba(200, 169, 110, 0.14); color: #C8A96E; border: 1px solid rgba(200, 169, 110, 0.35); font-size: 0.65rem; letter-spacing: 1px;">
-                                <i class="fa-solid {{ $customer->isVip() ? 'fa-crown' : 'fa-calendar-check' }} me-1"></i>CONCIERGE APPOINTMENT PASS
+                            <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
+                                CONCIERGE APPOINTMENT PASS
                             </span>
                             <h4 class="text-white fw-bold font-outfit mb-0">Jadwal Test Drive &amp; Showroom Viewing</h4>
                         </div>
                         <button type="button"
-                                class="btn btn-sm font-monospace text-uppercase px-3.5 py-2 fw-bold"
-                                style="background: #C8A96E; color: #09090b; border-radius: 8px; font-size: 0.74rem;"
+                                class="btn btn-sm mono-btn-primary font-monospace text-uppercase px-3.5 py-2"
+                                style="font-size: 0.74rem;"
                                 data-bs-toggle="modal"
                                 data-bs-target="#testdrive-modal">
-                            <i class="fa-solid fa-plus me-1.5"></i>Jadwalkan Test Drive / Viewing
+                            + Jadwalkan Test Drive / Viewing
                         </button>
                     </div>
 
@@ -760,8 +767,8 @@
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
                             <div class="d-flex flex-wrap align-items-center gap-1.5" id="tdTypeFilters">
                                 <button type="button" class="btn btn-sm font-monospace td-filter-type active" data-type="all" onclick="setTdTypeFilter(this)" style="background: #F5F5F7; color: #09090b; border-radius: 999px; font-size: 0.72rem;">Semua</button>
-                                <button type="button" class="btn btn-sm font-monospace td-filter-type" data-type="vip" onclick="setTdTypeFilter(this)" style="background: rgba(255,255,255,0.05); color: #C8A96E; border: 1px solid rgba(200,169,110,0.3); border-radius: 999px; font-size: 0.72rem;"><i class="fa-solid fa-crown me-1"></i>VIP Test Drive</button>
-                                <button type="button" class="btn btn-sm font-monospace td-filter-type" data-type="viewing" onclick="setTdTypeFilter(this)" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.72rem;">Showroom Viewing</button>
+                                <button type="button" class="btn btn-sm font-monospace td-filter-type" data-type="vip" onclick="setTdTypeFilter(this)" style="background: rgba(255,255,255,0.05); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.72rem;">VIP Test Drive</button>
+                                <button type="button" class="btn btn-sm font-monospace td-filter-type" data-type="viewing" onclick="setTdTypeFilter(this)" style="background: rgba(255,255,255,0.05); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.72rem;">Showroom Viewing</button>
                             </div>
                             <div class="d-flex align-items-center gap-2">
                                 <select id="tdStatusFilter" class="form-select form-select-sm font-monospace" onchange="filterTestDriveCards()" style="background: #121216; color: #F5F5F7; border: 1px solid rgba(255,255,255,0.14); font-size: 0.74rem; border-radius: 8px;">
@@ -795,30 +802,24 @@
                                     }
                                 @endphp
                                 <div class="col-12 col-md-6 col-xl-4 td-card-col" data-td-type="{{ $tdTypeKey }}" data-td-status="{{ $tdStatusKey }}">
-                                    <div class="rounded-3 h-100 d-flex flex-column justify-content-between overflow-hidden" style="background: #0D0D0F; border: 1px solid {{ $tdIsVip ? 'rgba(200,169,110,0.28)' : 'rgba(255,255,255,0.09)' }};">
+                                    <div class="rounded-3 h-100 d-flex flex-column justify-content-between overflow-hidden" style="background: #0D0D0F; border: 1px solid rgba(255,255,255,0.1);">
                                         <div>
                                             <!-- Car Thumbnail + Type Badge -->
                                             <div class="position-relative" style="height: 155px; background: #050507;">
                                                 <img src="{{ $tdThumb }}" alt="{{ $tdCarTitle }}" class="w-100 h-100 object-fit-cover" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1617531653332-bd46c24f2068?q=80&w=800';">
-                                                <div class="position-absolute top-0 start-0 end-0 p-2.5 d-flex align-items-center justify-content-between" style="background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, transparent 100%);">
-                                                    @if($tdIsVip)
-                                                        <span class="badge font-monospace" style="background: rgba(200, 169, 110, 0.92); color: #09090b; font-size: 0.62rem;">
-                                                            <i class="fa-solid fa-crown me-1"></i>VIP TEST DRIVE
-                                                        </span>
-                                                    @else
-                                                        <span class="badge font-monospace" style="background: rgba(15, 23, 42, 0.85); color: #F5F5F7; border: 1px solid rgba(255,255,255,0.2); font-size: 0.62rem;">
-                                                            SHOWROOM VIEWING
-                                                        </span>
-                                                    @endif
+                                                <div class="position-absolute top-0 start-0 end-0 p-2.5 d-flex align-items-center justify-content-between" style="background: linear-gradient(180deg, rgba(0,0,0,0.78) 0%, transparent 100%);">
+                                                    <span class="mono-pill" style="background: rgba(9, 9, 11, 0.85);">
+                                                        {{ $tdIsVip ? 'VIP TEST DRIVE' : 'SHOWROOM VIEWING' }}
+                                                    </span>
 
                                                     @if($tdStatusKey === 'approved')
-                                                        <span class="badge bg-success font-monospace" style="font-size: 0.62rem;">DISETUJUI</span>
+                                                        <span class="mono-pill" style="background: rgba(9, 9, 11, 0.85);"><span class="mono-dot-active"></span>DISETUJUI</span>
                                                     @elseif($tdStatusKey === 'completed')
-                                                        <span class="badge bg-info text-dark font-monospace" style="font-size: 0.62rem;">SELESAI</span>
+                                                        <span class="mono-pill" style="background: rgba(9, 9, 11, 0.85);"><span class="mono-dot-active"></span>SELESAI</span>
                                                     @elseif($tdStatusKey === 'cancelled')
-                                                        <span class="badge bg-danger font-monospace" style="font-size: 0.62rem;">DIBATALKAN</span>
+                                                        <span class="mono-pill" style="background: rgba(9, 9, 11, 0.85);"><span class="mono-dot-silver"></span>DIBATALKAN</span>
                                                     @else
-                                                        <span class="badge bg-warning text-dark font-monospace" style="font-size: 0.62rem;">MENUNGGU</span>
+                                                        <span class="mono-pill" style="background: rgba(9, 9, 11, 0.85);"><span class="mono-dot-silver"></span>MENUNGGU</span>
                                                     @endif
                                                 </div>
                                             </div>
@@ -830,14 +831,13 @@
                                                 </h6>
 
                                                 <div class="d-flex flex-column gap-1 text-white-50 font-monospace" style="font-size: 0.74rem;">
-                                                    <div>
-                                                        <i class="fa-regular fa-calendar me-1.5" style="color: #C8A96E;"></i>
-                                                        {{ \Carbon\Carbon::parse($td->schedule_date)->translatedFormat('d F Y') }}
-                                                        @if($td->schedule_time) &bull; {{ $td->schedule_time }} @endif
+                                                    <div class="d-flex align-items-center gap-1.5">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                        <span>{{ \Carbon\Carbon::parse($td->schedule_date)->translatedFormat('d F Y') }}@if($td->schedule_time) &bull; {{ $td->schedule_time }} @endif</span>
                                                     </div>
-                                                    <div class="text-truncate" title="{{ $td->test_drive_location ?: 'Showroom PIK' }}">
-                                                        <i class="fa-solid fa-location-dot me-1.5" style="color: #C8A96E;"></i>
-                                                        {{ $td->test_drive_location ?: 'Showroom PIK' }}
+                                                    <div class="d-flex align-items-center gap-1.5 text-truncate" title="{{ $td->test_drive_location ?: 'Showroom PIK' }}">
+                                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                                        <span class="text-truncate">{{ $td->test_drive_location ?: 'Showroom PIK' }}</span>
                                                     </div>
                                                 </div>
                                             </div>
@@ -846,17 +846,17 @@
                                         <!-- Action Buttons -->
                                         <div class="px-3 pb-3 pt-2 border-top border-white border-opacity-10 d-flex gap-2">
                                             <button type="button"
-                                                    class="btn btn-sm font-monospace flex-grow-1"
-                                                    style="font-size: 0.72rem; color: #C8A96E; border: 1px solid rgba(200,169,110,0.45); background: rgba(200,169,110,0.08);"
+                                                    class="btn btn-sm mono-btn-secondary font-monospace flex-grow-1"
+                                                    style="font-size: 0.72rem;"
                                                     data-bs-toggle="modal"
                                                     data-bs-target="#tdPassModal{{ $td->id }}">
-                                                <i class="fa-solid fa-ticket me-1"></i>Detail Pass
+                                                Detail Pass
                                             </button>
                                             @if($tdStatusKey === 'pending')
                                                 <form method="POST" action="{{ route('customer.test-drive.cancel', $td->id) }}" onsubmit="return confirm('Batalkan jadwal ini?');">
                                                     @csrf
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger font-monospace" style="font-size: 0.72rem;" title="Batalkan Jadwal">
-                                                        <i class="fa-solid fa-xmark me-1"></i>Batalkan
+                                                    <button type="submit" class="btn btn-sm mono-btn-secondary font-monospace" style="font-size: 0.72rem; color: #a1a1aa;" title="Batalkan Jadwal">
+                                                        Batalkan
                                                     </button>
                                                 </form>
                                             @endif
@@ -870,15 +870,15 @@
                         </div>
                     @else
                         <div class="text-center py-5">
-                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(200,169,110,0.1); border: 1px solid rgba(200,169,110,0.3);">
-                                <i class="fa-solid {{ $customer->isVip() ? 'fa-crown' : 'fa-calendar-check' }}" style="font-size: 1.6rem; color: #C8A96E;"></i>
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: #e4e4e7;">
+                                <i class="fa-solid {{ $customer->isVip() ? 'fa-crown' : 'fa-calendar-check' }}" style="font-size: 1.5rem;"></i>
                             </div>
                             <h5 class="text-white fw-bold font-outfit">Belum Ada Jadwal Test Drive &amp; Viewing</h5>
                             <p class="text-white-50 small mx-auto mb-4" style="max-width: 380px;">
                                 Jadwalkan sesi {{ $customer->isVip() ? 'VIP Test Drive privat atau Private Delivery' : 'Showroom Viewing eksklusif di Showroom PIK' }} bersama Sales Executive kami.
                             </p>
-                            <button type="button" class="btn px-4 py-2 font-monospace text-uppercase fw-bold" style="background: #C8A96E; color: #09090b; font-size: 0.8rem; border-radius: 8px;" data-bs-toggle="modal" data-bs-target="#testdrive-modal">
-                                <i class="fa-solid fa-plus me-1.5"></i>Jadwalkan Sekarang
+                            <button type="button" class="btn mono-btn-primary px-4 py-2 font-monospace text-uppercase" style="font-size: 0.78rem;" data-bs-toggle="modal" data-bs-target="#testdrive-modal">
+                                + Jadwalkan Sekarang
                             </button>
                         </div>
                     @endif
@@ -897,13 +897,13 @@
                 <div class="profile-card p-4">
                     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3 border-bottom border-white border-opacity-10 pb-3">
                         <div>
-                            <span class="badge bg-info bg-opacity-25 text-info font-monospace text-uppercase mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">
+                            <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
                                 SUPERCAR CLINIC &amp; BESPOKE DETAILING
                             </span>
                             <h4 class="text-white fw-bold font-outfit mb-0">Riwayat Servis &amp; Perawatan Berkala</h4>
                         </div>
-                        <a href="{{ route('service.index') }}" class="btn btn-outline-info btn-sm font-monospace text-uppercase px-3 py-2" style="border-radius: 6px;">
-                            <i class="fa-solid fa-plus me-1.5"></i>Reservasi Servis Baru
+                        <a href="{{ route('service.index') }}" class="btn btn-sm mono-btn-primary font-monospace text-uppercase px-3 py-2" style="font-size: 0.74rem;">
+                            + Reservasi Servis Baru
                         </a>
                     </div>
 
@@ -934,20 +934,22 @@
                                             <td>
                                                 <div class="fw-bold text-white font-outfit" style="font-size: 0.9rem;">{{ $bk->jenisService->name ?? 'Konsultasi / Custom Service' }}</div>
                                                 @if($bk->effective_cost)
-                                                    <div class="font-monospace small" style="color: #C8A96E; font-size: 0.74rem;">{{ $bk->estimated_cost > 0 ? 'Biaya' : 'Est.' }} Rp {{ number_format($bk->effective_cost, 0, ',', '.') }}</div>
+                                                    <div class="font-monospace small" style="color: #e4e4e7; font-size: 0.74rem;">{{ $bk->estimated_cost > 0 ? 'Biaya' : 'Est.' }} Rp {{ number_format($bk->effective_cost, 0, ',', '.') }}</div>
                                                 @else
-                                                    <div class="font-monospace small text-warning" style="font-size: 0.72rem;"><i class="fa-solid fa-hourglass-half me-1"></i>Menunggu Diagnosa Bengkel</div>
+                                                    <div class="font-monospace small text-white-50" style="font-size: 0.72rem;">Menunggu Diagnosa Bengkel</div>
                                                 @endif
                                                 @if($bk->technician_notes)
-                                                    <div class="small text-white-50 mt-1" style="font-size: 0.72rem;"><i class="fa-solid fa-clipboard-check me-1"></i>{{ \Illuminate\Support\Str::limit($bk->technician_notes, 80) }}</div>
+                                                    <div class="small text-white-50 mt-1" style="font-size: 0.72rem;">{{ \Illuminate\Support\Str::limit($bk->technician_notes, 80) }}</div>
                                                 @endif
                                             </td>
                                             <td>
-                                                <div class="text-white font-monospace small">
-                                                    <i class="fa-regular fa-calendar me-1 text-white-50"></i>{{ \Carbon\Carbon::parse($bk->schedule_date)->translatedFormat('d M Y') }}
+                                                <div class="text-white font-monospace small d-flex align-items-center gap-1.5">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                                                    <span>{{ \Carbon\Carbon::parse($bk->schedule_date)->translatedFormat('d M Y') }}</span>
                                                 </div>
-                                                <div class="text-white-50 small" style="font-size: 0.72rem;">
-                                                    <i class="fa-solid fa-location-dot me-1"></i>{{ $bk->service_location ?: 'Showroom Clinic' }}
+                                                <div class="text-white-50 small d-flex align-items-center gap-1.5 mt-0.5" style="font-size: 0.72rem;">
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                                    <span>{{ $bk->service_location ?: 'Showroom Clinic' }}</span>
                                                 </div>
                                             </td>
                                             <td class="text-white-50 small" style="max-width: 200px;">
@@ -956,32 +958,32 @@
                                             <td>
                                                 @php $bkStatus = strtolower(trim((string) ($bk->status ?: 'menunggu'))); @endphp
                                                 @if(in_array($bkStatus, ['selesai', 'completed', 'done']))
-                                                    <span class="badge bg-success bg-opacity-25 text-success font-monospace" style="font-size: 0.65rem;">SELESAI</span>
+                                                    <span class="mono-pill"><span class="mono-dot-active"></span>SELESAI</span>
                                                 @elseif(in_array($bkStatus, ['diproses', 'proses', 'processed', 'processing', 'in_progress', 'pengerjaan']))
-                                                    <span class="badge bg-primary bg-opacity-25 text-info font-monospace" style="font-size: 0.65rem;">DIPROSES</span>
+                                                    <span class="mono-pill"><span class="mono-dot-silver"></span>DIPROSES</span>
                                                 @elseif(in_array($bkStatus, ['dikonfirmasi', 'confirmed']))
-                                                    <span class="badge font-monospace" style="font-size: 0.65rem; background: rgba(200,169,110,0.15); color: #C8A96E; border: 1px solid rgba(200,169,110,0.35);">DIKONFIRMASI</span>
+                                                    <span class="mono-pill"><span class="mono-dot-active"></span>DIKONFIRMASI</span>
                                                 @elseif(in_array($bkStatus, ['dibatalkan', 'batal', 'cancelled', 'canceled', 'rejected']))
-                                                    <span class="badge bg-danger bg-opacity-25 text-danger font-monospace" style="font-size: 0.65rem;">DIBATALKAN</span>
+                                                    <span class="mono-pill"><span class="mono-dot-silver"></span>DIBATALKAN</span>
                                                 @else
-                                                    <span class="badge bg-warning bg-opacity-25 text-warning font-monospace" style="font-size: 0.65rem;">MENUNGGU</span>
+                                                    <span class="mono-pill"><span class="mono-dot-silver"></span>MENUNGGU</span>
                                                 @endif
                                             </td>
                                             <td>
-                                                <div class="d-flex flex-wrap gap-1">
-                                                    <button type="button" class="btn btn-sm font-monospace" style="font-size: 0.7rem; color: #C8A96E; border: 1px solid rgba(200,169,110,0.45);" data-bs-toggle="modal" data-bs-target="#svcReceiptModal{{ $bk->id }}">
-                                                        <i class="fa-solid fa-receipt me-1"></i>Bukti / Nota
+                                                <div class="d-flex flex-wrap gap-1.5">
+                                                    <button type="button" class="btn btn-sm mono-btn-secondary font-monospace" style="font-size: 0.7rem;" data-bs-toggle="modal" data-bs-target="#svcReceiptModal{{ $bk->id }}">
+                                                        Bukti / Nota
                                                     </button>
                                                     @if($bk->transaksi && $bk->transaksi->invoice_number)
-                                                        <a href="{{ route('service.invoice', $bk->transaksi->invoice_number) }}" class="btn btn-sm btn-outline-light font-monospace" style="font-size: 0.7rem;">
-                                                            <i class="fa-solid fa-file-invoice me-1"></i>Invoice
+                                                        <a href="{{ route('service.invoice', $bk->transaksi->invoice_number) }}" class="btn btn-sm mono-btn-secondary font-monospace" style="font-size: 0.7rem;">
+                                                            Invoice
                                                         </a>
                                                     @endif
                                                     @if(in_array($bkStatus, ['pending', 'menunggu']))
                                                         <form method="POST" action="{{ route('service.booking.cancel', $bk->id) }}" onsubmit="return confirm('Batalkan reservasi servis ini?');">
                                                             @csrf
-                                                            <button type="submit" class="btn btn-sm btn-outline-danger font-monospace" style="font-size: 0.7rem;">
-                                                                <i class="fa-solid fa-xmark me-1"></i>Batalkan
+                                                            <button type="submit" class="btn btn-sm mono-btn-secondary font-monospace" style="font-size: 0.7rem; color: #a1a1aa;">
+                                                                Batalkan
                                                             </button>
                                                         </form>
                                                     @endif
@@ -994,15 +996,15 @@
                         </div>
                     @else
                         <div class="text-center py-5">
-                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);">
-                                <i class="fa-solid fa-screwdriver-wrench text-info" style="font-size: 1.6rem;"></i>
+                            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); color: #a1a1aa;">
+                                <i class="fa-solid fa-screwdriver-wrench" style="font-size: 1.5rem;"></i>
                             </div>
                             <h5 class="text-white fw-bold font-outfit">Belum Ada Riwayat Servis</h5>
                             <p class="text-white-50 small mx-auto mb-4" style="max-width: 360px;">
                                 Jaga performa dan kondisi prima supercar Anda dengan layanan perawatan bersertifikasi pabrikan Climax Sport.
                             </p>
-                            <a href="{{ route('service.index') }}" class="btn btn-info px-4 py-2 font-monospace text-uppercase text-dark fw-bold" style="font-size: 0.8rem; border-radius: 8px;">
-                                <i class="fa-solid fa-plus me-1.5"></i>Reservasi Servis Pertama
+                            <a href="{{ route('service.index') }}" class="btn mono-btn-primary px-4 py-2 font-monospace text-uppercase" style="font-size: 0.78rem;">
+                                + Reservasi Servis Pertama
                             </a>
                         </div>
                     @endif
@@ -1016,12 +1018,12 @@
                 <div class="profile-card p-4">
                     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3 border-bottom border-white border-opacity-10 pb-3">
                         <div>
-                            <span class="badge bg-primary bg-opacity-25 text-info font-monospace text-uppercase mb-1" style="font-size: 0.65rem; letter-spacing: 1px;">
+                            <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
                                 CLIMAX SHOWROOM INVENTORY
                             </span>
                             <h4 class="text-white fw-bold font-outfit mb-0">Garasi &amp; Supercar Unggulan</h4>
                         </div>
-                        <a href="{{ route('home') }}#collection" class="btn btn-outline-light btn-sm font-monospace text-uppercase px-3 py-2" style="border-radius: 6px;">
+                        <a href="{{ route('home') }}#collection" class="btn btn-sm mono-btn-secondary font-monospace text-uppercase px-3 py-2">
                             Lihat Semua Koleksi &rarr;
                         </a>
                     </div>
@@ -1049,10 +1051,10 @@
                                         </div>
 
                                         <div class="d-flex align-items-center justify-content-between pt-2 border-top border-white border-opacity-10">
-                                            <span class="text-warning fw-bold font-outfit" style="font-size: 1rem;">
+                                            <span class="text-white fw-bold font-outfit" style="font-size: 1rem;">
                                                 Rp {{ number_format($car->harga, 0, ',', '.') }}
                                             </span>
-                                            <a href="{{ route('car.show', $car->id) }}" class="btn btn-sm btn-outline-light font-monospace" style="font-size: 0.72rem; border-radius: 6px;">
+                                            <a href="{{ route('car.show', $car->id) }}" class="btn btn-sm mono-btn-secondary font-monospace" style="font-size: 0.72rem;">
                                                 Detail &rarr;
                                             </a>
                                         </div>
@@ -1075,29 +1077,29 @@
                 <div class="profile-card p-4">
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 border-bottom border-white border-opacity-10 pb-3">
                         <div>
-                            <span class="badge font-monospace text-uppercase mb-1" style="background: rgba(200, 169, 110, 0.14); color: #C8A96E; border: 1px solid rgba(200, 169, 110, 0.35); font-size: 0.65rem; letter-spacing: 1px;">
-                                <i class="fa-solid fa-bell me-1"></i>ACTIVITY &amp; ACCOUNT ALERTS
+                            <span class="mono-pill text-uppercase mb-1.5" style="letter-spacing: 0.08em;">
+                                ACTIVITY &amp; ACCOUNT ALERTS
                             </span>
                             <div class="d-flex align-items-center gap-2">
                                 <h4 class="text-white fw-bold font-outfit mb-0">Pusat Notifikasi</h4>
-                                <span id="fullNotifUnreadPill" class="badge rounded-pill font-monospace {{ $notifUnreadTotal > 0 ? '' : 'd-none' }}" style="background: #ef4444; color: #ffffff; font-size: 0.68rem;">
-                                    {{ $notifUnreadTotal }} Belum Dibaca
+                                <span id="fullNotifUnreadPill" class="mono-pill {{ $notifUnreadTotal > 0 ? '' : 'd-none' }}">
+                                    <span class="mono-dot-active"></span>{{ $notifUnreadTotal }} Belum Dibaca
                                 </span>
                             </div>
                         </div>
 
                         <div class="d-flex align-items-center gap-2">
                             <button type="button"
-                                    class="btn btn-sm font-monospace px-3 py-1.5"
-                                    style="font-size: 0.72rem; color: #C8A96E; border: 1px solid rgba(200,169,110,0.45); background: rgba(200,169,110,0.08); border-radius: 8px;"
+                                    class="btn btn-sm mono-btn-secondary font-monospace px-3 py-1.5"
+                                    style="font-size: 0.72rem;"
                                     onclick="markAllNotificationsFromCenter()">
-                                <i class="fa-solid fa-check-double me-1"></i>Tandai Semua Dibaca
+                                Tandai Semua Dibaca
                             </button>
                             <button type="button"
-                                    class="btn btn-sm btn-outline-danger font-monospace px-3 py-1.5"
-                                    style="font-size: 0.72rem; border-radius: 8px;"
+                                    class="btn btn-sm mono-btn-secondary font-monospace px-3 py-1.5"
+                                    style="font-size: 0.72rem; color: #a1a1aa;"
                                     onclick="clearAllNotificationsFromCenter()">
-                                <i class="fa-solid fa-trash-can me-1"></i>Hapus Semua
+                                Hapus Semua
                             </button>
                         </div>
                     </div>
@@ -1107,14 +1109,14 @@
                         <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn active" data-cat="all" onclick="filterFullNotifications(this)" style="background: #F5F5F7; color: #09090b; border-radius: 999px; font-size: 0.74rem;">
                             Semua ({{ $notifCollection->count() }})
                         </button>
-                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="transaction" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
-                            <i class="fa-solid fa-file-invoice-dollar me-1" style="color: #C8A96E;"></i>Transaksi
+                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="transaction" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
+                            Transaksi
                         </button>
-                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="test_drive" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
-                            <i class="fa-solid fa-crown me-1" style="color: #C8A96E;"></i>Test Drive &amp; Viewing
+                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="test_drive" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
+                            Test Drive &amp; Viewing
                         </button>
-                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="service" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
-                            <i class="fa-solid fa-screwdriver-wrench me-1" style="color: #C8A96E;"></i>Servis
+                        <button type="button" class="btn btn-sm font-monospace full-notif-cat-btn" data-cat="service" onclick="filterFullNotifications(this)" style="background: rgba(255,255,255,0.05); color: #e4e4e7; border: 1px solid rgba(255,255,255,0.14); border-radius: 999px; font-size: 0.74rem;">
+                            Servis
                         </button>
                     </div>
 
@@ -1140,9 +1142,9 @@
                                data-notif-cat="{{ $nfCat }}"
                                onclick="handleFullNotifClick(event, '{{ $nfUrl }}')"
                                class="d-flex align-items-start gap-3 p-3.5 rounded-3 text-decoration-none full-notif-item"
-                               style="background: {{ !$nf->is_read ? 'rgba(200, 169, 110, 0.08)' : 'rgba(255, 255, 255, 0.025)' }}; border: 1px solid {{ !$nf->is_read ? 'rgba(200, 169, 110, 0.35)' : 'rgba(255, 255, 255, 0.08)' }}; transition: background 0.2s ease;">
+                               style="background: {{ !$nf->is_read ? 'rgba(255, 255, 255, 0.055)' : 'rgba(255, 255, 255, 0.025)' }}; border: 1px solid {{ !$nf->is_read ? 'rgba(255, 255, 255, 0.22)' : 'rgba(255, 255, 255, 0.08)' }}; transition: background 0.2s ease;">
                                 <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0"
-                                     style="width: 42px; height: 42px; background: rgba(200, 169, 110, 0.14); border: 1px solid rgba(200, 169, 110, 0.35); color: #C8A96E;">
+                                     style="width: 42px; height: 42px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #e4e4e7;">
                                     <i class="fa-solid {{ $nfIcon }}"></i>
                                 </div>
                                 <div class="min-w-0 flex-grow-1">
@@ -1267,11 +1269,11 @@
                             <!-- Left: Personal Data -->
                             <div class="col-12 col-lg-6">
                                 <h6 class="text-white fw-bold font-outfit mb-3 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
-                                    <i class="fa-regular fa-user text-info me-2"></i>Informasi Pribadi
+                                    Informasi Pribadi
                                 </h6>
 
                                 <div class="mb-3">
-                                    <label class="form-label text-white-50 small font-monospace">Nama Lengkap <span class="text-danger">*</span></label>
+                                    <label class="form-label text-white-50 small font-monospace">Nama Lengkap <span class="text-white">*</span></label>
                                     <input type="text" name="name" class="form-control luxury-profile-input" value="{{ old('name', $customer->name) }}" required>
                                 </div>
 
@@ -1279,11 +1281,11 @@
                                     <label class="form-label text-white-50 small font-monospace">Alamat Email</label>
                                     <div class="input-group">
                                         <input type="email" class="form-control luxury-profile-input" value="{{ $customer->email }}" disabled readonly>
-                                        <span class="input-group-text bg-dark border-secondary text-success font-monospace small" style="border-color: rgba(255,255,255,0.12) !important;">
-                                            <i class="fa-solid fa-circle-check me-1"></i>Terverifikasi
+                                        <span class="input-group-text bg-dark border-secondary text-white-50 font-monospace small" style="border-color: rgba(255,255,255,0.12) !important;">
+                                            <span class="mono-dot-active me-1.5"></span>Terverifikasi
                                         </span>
                                     </div>
-                                    <div class="form-text text-white-50" style="font-size: 0.72rem;">Email terdaftar sebagai identitas unik akun VIP Anda.</div>
+                                    <div class="form-text text-white-50" style="font-size: 0.72rem;">Email terdaftar sebagai identitas unik akun Anda.</div>
                                 </div>
 
                                 <div class="mb-3">
@@ -1300,7 +1302,7 @@
                             <!-- Right: Security & Password -->
                             <div class="col-12 col-lg-6">
                                 <h6 class="text-white fw-bold font-outfit mb-3 text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
-                                    <i class="fa-solid fa-lock text-warning me-2"></i>Keamanan &amp; Kata Sandi
+                                    Keamanan &amp; Kata Sandi
                                 </h6>
 
                                 <div class="p-3.5 rounded-3 mb-3" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
@@ -1320,8 +1322,8 @@
                                 </div>
 
                                 <div class="pt-2">
-                                    <button type="submit" class="btn btn-primary px-4 py-2.5 font-monospace text-uppercase w-100 fw-bold" style="border-radius: 8px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none;">
-                                        <i class="fa-solid fa-floppy-disk me-2"></i>Simpan Perubahan Akun
+                                    <button type="submit" class="btn mono-btn-primary px-4 py-2.5 font-monospace text-uppercase w-100" style="font-size: 0.8rem;">
+                                        Simpan Perubahan Akun
                                     </button>
                                 </div>
                             </div>
@@ -1990,9 +1992,9 @@
 }
 
 .profile-see-all-link {
-    color: #38bdf8;
+    color: #a1a1aa;
     text-decoration: none;
-    font-size: 0.88rem;
+    font-size: 0.84rem;
     font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
     transition: all 0.2s ease;
@@ -2001,8 +2003,73 @@
     gap: 4px;
 }
 .profile-see-all-link:hover {
-    color: #7dd3fc;
+    color: #ffffff;
     transform: translateX(3px);
+}
+
+/* Monochrome Luxury Dark Tokens */
+.mono-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e4e4e7;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.64rem;
+    font-weight: 600;
+    padding: 0.28rem 0.62rem;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+}
+.mono-dot-active {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.mono-dot-silver {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #a1a1aa;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.mono-btn-primary {
+    background: #ffffff !important;
+    color: #09090b !important;
+    border: 1px solid #ffffff !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+}
+.mono-btn-primary:hover {
+    background: #e4e4e7 !important;
+    border-color: #e4e4e7 !important;
+    color: #09090b !important;
+}
+.mono-btn-secondary {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #e4e4e7 !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease;
+}
+.mono-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+.mono-info-bar {
+    background: rgba(255, 255, 255, 0.03);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #a1a1aa;
+    padding: 10px 16px;
+    margin: 12px -16px -16px;
 }
 
 .text-gradient-gold {
@@ -2086,11 +2153,11 @@
 
 /* Pulsing dot */
 .pulsing-status-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 10px #22c55e;
+    background: #e4e4e7;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.45);
     animation: pulseDot 2s infinite ease-in-out;
 }
 @keyframes pulseDot {
@@ -2143,8 +2210,8 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
 }
 .luxury-profile-input:focus {
-    border-color: rgba(37, 99, 235, 0.6) !important;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08) !important;
 }
 .luxury-profile-alert {
     background: rgba(17, 18, 24, 0.9) !important;

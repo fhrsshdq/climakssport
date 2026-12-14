@@ -112,18 +112,18 @@ Route::get('/setup-cars', function () {
     ]);
 });
 
-// Temporary: Setup admin & roles via browser
+// Temporary: Setup 5 akun & role admin RBAC via browser
 Route::get('/setup-roles', function () {
     $accounts = [
         ['email' => 'owner@climaxsport.com',        'name' => 'Owner Climax',        'role' => 'owner'],
         ['email' => 'superadmin@climaxsport.com',   'name' => 'Superadmin Climax',   'role' => 'superadmin'],
-        ['email' => 'administrasi@climaxsport.com', 'name' => 'Administrasi Climax', 'role' => 'administrasi'],
+        ['email' => 'showroom@climaxsport.com',     'name' => 'Showroom Climax',     'role' => 'showroom'],
         ['email' => 'sukucadang@climaxsport.com',   'name' => 'Suku Cadang Climax',  'role' => 'suku_cadang'],
+        ['email' => 'administrasi@climaxsport.com', 'name' => 'Administrasi Climax', 'role' => 'administrasi'],
     ];
 
-    $rolesPath = storage_path('app/admin_roles.json');
-    $roles = file_exists($rolesPath) ? (json_decode(file_get_contents($rolesPath), true) ?? []) : [];
-    $roles['admin@climaxsport.com'] = 'admin';
+    $roles = \App\Models\User::getAdminRolesMap();
+    $roles['admin@climaxsport.com'] = 'superadmin';
 
     foreach ($accounts as $acc) {
         \App\Models\User::updateOrCreate(
@@ -133,10 +133,10 @@ Route::get('/setup-roles', function () {
         $roles[$acc['email']] = $acc['role'];
     }
 
-    file_put_contents($rolesPath, json_encode($roles, JSON_PRETTY_PRINT));
+    \App\Models\User::saveAdminRolesMap($roles);
 
     return response()->json([
-        'message'  => 'Akun role Owner, Superadmin, Administrasi, dan Suku Cadang berhasil dibuat!',
+        'message'  => '5 akun role RBAC (Owner, Superadmin, Showroom, Suku Cadang, Administrasi) berhasil dibuat/direset!',
         'password' => 'admin123',
         'accounts' => $accounts,
     ]);
@@ -214,6 +214,7 @@ Route::middleware('auth:customer')->group(function () {
     // Pembelian / Checkout Sparepart & Invoice
     Route::post('/sparepart/buy', [\App\Http\Controllers\Customer\SparepartPageController::class, 'buy'])->name('sparepart.buy');
     Route::get('/sparepart/invoice/{invoice_number}', [\App\Http\Controllers\Customer\SparepartPageController::class, 'invoice'])->name('sparepart.invoice');
+    Route::post('/sparepart/invoice/{invoice_number}/upload-proof', [\App\Http\Controllers\Customer\SparepartPageController::class, 'uploadProof'])->name('sparepart.invoice.upload-proof');
 
     // Booking Service Clinic & Invoice
     Route::post('/servis/book-inline', [\App\Http\Controllers\Customer\ServicePageController::class, 'storeInline'])->name('service.booking.inline');
@@ -249,6 +250,7 @@ Route::get('/servis/paket/{id}', [\App\Http\Controllers\Customer\ServicePageCont
 Route::get('/servis/{id}', [\App\Http\Controllers\Customer\ServicePageController::class, 'show'])->whereNumber('id');
 Route::get('/sparepart', [\App\Http\Controllers\Customer\SparepartPageController::class, 'index'])->name('sparepart.index');
 Route::get('/sparepart/cari', [\App\Http\Controllers\Customer\SparepartPageController::class, 'search'])->name('sparepart.search');
+Route::get('/sparepart/{id}', [\App\Http\Controllers\Customer\SparepartPageController::class, 'show'])->whereNumber('id')->name('sparepart.show');
 Route::get('/spareparts', fn() => redirect()->route('sparepart.index'));
 
 // Seeder Helper for Spareparts via Browser
@@ -278,39 +280,62 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
     Route::middleware('auth:web')->group(function () {
+        // Dashboard Overview (terbuka untuk seluruh 5 role admin, tampilan menyesuaikan role)
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        // Master Data CRUD
-        Route::get('brand', [\App\Http\Controllers\Admin\BrandController::class, 'index'])->name('brand.index');
-        Route::put('brand/{brand}', [\App\Http\Controllers\Admin\BrandController::class, 'update'])->name('brand.update');
-        Route::post('brand/{brand}/upload-video', [\App\Http\Controllers\Admin\BrandController::class, 'uploadVideo'])->name('brand.upload-video');
-        Route::delete('brand/{brand}/delete-video', [\App\Http\Controllers\Admin\BrandController::class, 'deleteVideo'])->name('brand.delete-video');
-        Route::resource('kategori-kendaraan', KategoriKendaraanController::class);
-        Route::post('kendaraan/reorder', [KendaraanController::class, 'reorder'])->name('kendaraan.reorder');
-        Route::resource('kendaraan', KendaraanController::class);
-        Route::resource('kategori-sparepart', KategoriSparepartController::class);
-        Route::resource('sparepart', SparepartController::class);
-        Route::resource('jenis-service', JenisServiceController::class);
-        Route::post('jenis-service/slot-quotas', [JenisServiceController::class, 'updateSlotQuotas'])->name('jenis-service.slot-quotas');
-        Route::resource('sales', SalesController::class);
+        // 1. DIVISI SHOWROOM (owner, superadmin, showroom)
+        Route::middleware('admin.role:showroom')->group(function () {
+            Route::get('brand', [\App\Http\Controllers\Admin\BrandController::class, 'index'])->name('brand.index');
+            Route::put('brand/{brand}', [\App\Http\Controllers\Admin\BrandController::class, 'update'])->name('brand.update');
+            Route::post('brand/{brand}/upload-video', [\App\Http\Controllers\Admin\BrandController::class, 'uploadVideo'])->name('brand.upload-video');
+            Route::delete('brand/{brand}/delete-video', [\App\Http\Controllers\Admin\BrandController::class, 'deleteVideo'])->name('brand.delete-video');
 
-        // Operasional & Management
-        Route::get('test-drive', [ReservasiTestDriveController::class, 'index'])->name('test-drive.index');
-        Route::put('test-drive/{reservasiTestDrive}', [ReservasiTestDriveController::class, 'updateStatus'])->name('test-drive.update');
-        Route::delete('test-drive/{reservasiTestDrive}', [ReservasiTestDriveController::class, 'destroy'])->name('test-drive.destroy');
+            Route::resource('kategori-kendaraan', KategoriKendaraanController::class);
+            Route::post('kendaraan/reorder', [KendaraanController::class, 'reorder'])->name('kendaraan.reorder');
+            Route::resource('kendaraan', KendaraanController::class);
 
-        Route::get('booking-service', [BookingServiceController::class, 'index'])->name('booking-service.index');
-        Route::put('booking-service/{bookingService}', [BookingServiceController::class, 'updateStatus'])->name('booking-service.update');
-        Route::delete('booking-service/{bookingService}', [BookingServiceController::class, 'destroy'])->name('booking-service.destroy');
+            Route::get('test-drive', [ReservasiTestDriveController::class, 'index'])->name('test-drive.index');
+            Route::put('test-drive/{reservasiTestDrive}', [ReservasiTestDriveController::class, 'updateStatus'])->name('test-drive.update');
+            Route::delete('test-drive/{reservasiTestDrive}', [ReservasiTestDriveController::class, 'destroy'])->name('test-drive.destroy');
+        });
 
-        Route::get('transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
-        Route::post('transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
-        Route::get('transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
-        Route::put('transaksi/{transaksi}', [TransaksiController::class, 'updateStatus'])->name('transaksi.update');
-        Route::delete('transaksi/{transaksi}', [TransaksiController::class, 'destroy'])->name('transaksi.destroy');
+        // 2. DIVISI SUKU CADANG & BENGKEL (owner, superadmin, suku_cadang)
+        Route::middleware('admin.role:suku_cadang')->group(function () {
+            Route::resource('kategori-sparepart', KategoriSparepartController::class);
+            Route::resource('sparepart', SparepartController::class);
 
-        Route::get('customer', [CustomerController::class, 'index'])->name('customer.index');
-        Route::patch('customer/{customer}/toggle-vip', [CustomerController::class, 'toggleVip'])->name('customer.toggle-vip');
-        Route::delete('customer/{customer}', [CustomerController::class, 'destroy'])->name('customer.destroy');
+            Route::resource('jenis-service', JenisServiceController::class);
+            Route::post('jenis-service/slot-quotas', [JenisServiceController::class, 'updateSlotQuotas'])->name('jenis-service.slot-quotas');
+
+            Route::get('booking-service', [BookingServiceController::class, 'index'])->name('booking-service.index');
+            Route::put('booking-service/{bookingService}', [BookingServiceController::class, 'updateStatus'])->name('booking-service.update');
+            Route::delete('booking-service/{bookingService}', [BookingServiceController::class, 'destroy'])->name('booking-service.destroy');
+        });
+
+        // 3. DIVISI ADMINISTRASI & KEUANGAN (superadmin, administrasi; + owner khusus Read-Only GET transaksi)
+        Route::middleware('admin.role:owner,administrasi')->group(function () {
+            Route::get('transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
+            Route::get('transaksi/{transaksi}', [TransaksiController::class, 'show'])->name('transaksi.show');
+        });
+
+        Route::middleware('admin.role:administrasi')->group(function () {
+            Route::post('transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
+            Route::put('transaksi/{transaksi}', [TransaksiController::class, 'updateStatus'])->name('transaksi.update');
+            Route::delete('transaksi/{transaksi}', [TransaksiController::class, 'destroy'])->name('transaksi.destroy');
+
+            Route::get('customer', [CustomerController::class, 'index'])->name('customer.index');
+            Route::patch('customer/{customer}/toggle-vip', [CustomerController::class, 'toggleVip'])->name('customer.toggle-vip');
+            Route::delete('customer/{customer}', [CustomerController::class, 'destroy'])->name('customer.destroy');
+
+            Route::resource('sales', SalesController::class);
+        });
+
+        // 4. KELOLA ADMIN & HAK AKSES (HANYA owner & superadmin)
+        Route::middleware('admin.role:owner,superadmin')->group(function () {
+            Route::get('kelola-admin', [\App\Http\Controllers\Admin\KelolaAdminController::class, 'index'])->name('kelola-admin.index');
+            Route::post('kelola-admin', [\App\Http\Controllers\Admin\KelolaAdminController::class, 'store'])->name('kelola-admin.store');
+            Route::put('kelola-admin/{user}/role', [\App\Http\Controllers\Admin\KelolaAdminController::class, 'updateRole'])->name('kelola-admin.update-role');
+            Route::delete('kelola-admin/{user}', [\App\Http\Controllers\Admin\KelolaAdminController::class, 'destroy'])->name('kelola-admin.destroy');
+        });
     });
 });

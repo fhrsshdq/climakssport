@@ -144,7 +144,9 @@ class TransaksiController extends Controller
             $carLabel = $kendaraan ? Transaksi::formatVehicleName($kendaraan) : ('Invoice #' . $transaksi->invoice_number);
             $notifUrl = $transaksi->isCarTransaction()
                 ? route('car.invoice', $transaksi->invoice_number)
-                : route('customer.profile');
+                : (str_starts_with((string) $transaksi->invoice_number, 'INV-SP-')
+                    ? route('sparepart.invoice', $transaksi->invoice_number)
+                    : route('customer.profile'));
             $notifTitle = match ($transaksi->status) {
                 'DP 10% (Reserved)' => 'DP 10% Terverifikasi (Unit Reserved)',
                 'Lunas'             => 'Pembayaran Lunas Terverifikasi',

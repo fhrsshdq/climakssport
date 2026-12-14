@@ -348,6 +348,79 @@
         gap: 6px;
         transition: border-color 0.25s ease;
     }
+
+    /* Alternating Zigzag Editorial Layout (Porsche-Inspired Borderless) */
+    .sp-editorial-wrap {
+        max-width: 1020px;
+        margin: 12px auto 0;
+        padding-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 76px;
+    }
+    .sp-editorial-media {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #111114;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .sp-editorial-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s ease;
+    }
+    .sp-editorial-row:hover .sp-editorial-media img {
+        transform: scale(1.03);
+    }
+    .sp-editorial-body {
+        max-width: 430px;
+    }
+    .sp-editorial-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        margin-bottom: 14px;
+        line-height: 1.25;
+    }
+    .sp-editorial-lead {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.9rem;
+        color: #a1a1aa;
+        line-height: 1.7;
+        margin-bottom: 0;
+    }
+    .sp-editorial-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 18px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #e4e4e7;
+        text-decoration: none;
+        transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .sp-editorial-link:hover {
+        color: #ffffff;
+        transform: translateX(3px);
+    }
+    @media (max-width: 991.98px) {
+        .sp-editorial-wrap {
+            gap: 52px;
+            margin-top: 56px;
+            padding-top: 48px;
+        }
+        .sp-editorial-body {
+            max-width: 100%;
+        }
+    }
     .sp-oil-brand-tile:hover {
         border-color: rgba(255, 255, 255, 0.22);
     }
@@ -659,46 +732,80 @@
             <!-- 0. DEFAULT INFORMATION SECTION (SHOWN BEFORE CLICK)  -->
             <!-- ==================================================== -->
             <div id="pane-default-info" class="sp-finder-pane active">
-                <div class="text-center mb-5 pt-2">
-                    <div class="sp-info-eyebrow">GENUINE CBU MOTORSPORT PARTS</div>
-                    <h2 class="sp-info-main-title">Suku Cadang Resmi &amp; Komponen Presisi Supercar</h2>
-                    <p class="sp-info-main-lead">
-                        Pilih salah satu kategori komponen di atas (Ban, Oli, Shock, Rem, atau Aki) untuk mencari spesifikasi yang sesuai dengan kendaraan Anda.
-                    </p>
-                </div>
+                <!-- Alternating Zigzag Visual & Information (Porsche-Inspired) -->
+                <div class="sp-editorial-wrap">
+                    <!-- Row 1: Gambar Kiri, Teks Kanan -->
+                    <div class="row g-4 g-lg-5 align-items-center sp-editorial-row">
+                        <div class="col-12 col-lg-6">
+                            <div class="sp-editorial-media">
+                                <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=85" alt="Performa Traksi dan Ban Spesifikasi OEM">
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 ps-lg-5">
+                            <div class="sp-editorial-body">
+                                <h3 class="sp-editorial-title">Performa Traksi &amp; Ban Spesifikasi OEM.</h3>
+                                <p class="sp-editorial-lead">
+                                    Kompon ban homologasi pabrikan seperti Michelin Pilot Sport dan Pirelli P Zero dirancang khusus untuk menyalurkan torsi besar, menjaga kestabilan pada kecepatan tinggi, serta memastikan jarak pengereman optimal di kondisi basah maupun kering.
+                                </p>
+                                <a href="{{ route('sparepart.search', ['category' => 'ban']) }}" class="sp-editorial-link">
+                                    <span>Jelajahi Kategori Ban</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
 
-                <div class="row g-4 justify-content-center text-center sp-info-pillars">
-                    <div class="col-12 col-md-4">
-                        <div class="sp-pillar-item">
-                            <div class="sp-pillar-icon">
-                                <i class="fa-solid fa-certificate"></i>
+                    <!-- Row 2: Teks Kiri, Gambar Kanan -->
+                    <div class="row g-4 g-lg-5 align-items-center flex-lg-row-reverse sp-editorial-row">
+                        <div class="col-12 col-lg-6">
+                            <div class="sp-editorial-media">
+                                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=85" alt="Sistem Pengereman dan Suspensi Presisi">
                             </div>
-                            <h4 class="sp-pillar-title">100% Genuine OEM</h4>
-                            <p class="sp-pillar-desc">
-                                Suku cadang asli pabrikan Jerman, Italia, dan Inggris dengan segel serta sertifikasi resmi CBU.
-                            </p>
+                        </div>
+                        <div class="col-12 col-lg-6 pe-lg-5">
+                            <div class="sp-editorial-body">
+                                <h3 class="sp-editorial-title">Sistem Pengereman &amp; Suspensi Presisi.</h3>
+                                <p class="sp-editorial-lead">
+                                    Perawatan berkala pada rotor rem karbon-keramik, kampas rem performa tinggi, dan peredam kejut aktif menjaga keseimbangan bobot serta presisi handling di setiap tikungan sesuai toleransi torsi asli pabrikan.
+                                </p>
+                                <div class="d-flex flex-wrap gap-4">
+                                    <a href="{{ route('sparepart.search', ['category' => 'rem']) }}" class="sp-editorial-link">
+                                        <span>Kategori Rem</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </a>
+                                    <a href="{{ route('sparepart.search', ['category' => 'shock']) }}" class="sp-editorial-link">
+                                        <span>Kategori Shock</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="col-12 col-md-4">
-                        <div class="sp-pillar-item">
-                            <div class="sp-pillar-icon">
-                                <i class="fa-solid fa-plane-departure"></i>
+
+                    <!-- Row 3: Gambar Kiri, Teks Kanan -->
+                    <div class="row g-4 g-lg-5 align-items-center sp-editorial-row">
+                        <div class="col-12 col-lg-6">
+                            <div class="sp-editorial-media">
+                                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=85" alt="Pelumas Sintetik dan Kelistrikan Performa Tinggi">
                             </div>
-                            <h4 class="sp-pillar-title">Air-Freight Express CBU</h4>
-                            <p class="sp-pillar-desc">
-                                Pengadaan komponen langka dan part motorsport langsung dari Eropa dalam 7–14 hari kerja.
-                            </p>
                         </div>
-                    </div>
-                    <div class="col-12 col-md-4">
-                        <div class="sp-pillar-item">
-                            <div class="sp-pillar-icon">
-                                <i class="fa-solid fa-wrench"></i>
+                        <div class="col-12 col-lg-6 ps-lg-5">
+                            <div class="sp-editorial-body">
+                                <h3 class="sp-editorial-title">Pelumas Sintetik &amp; Kelistrikan Performa Tinggi.</h3>
+                                <p class="sp-editorial-lead">
+                                    Mesin berkompresi tinggi membutuhkan pelumas full synthetic dengan viskositas presisi untuk melindungi komponen internal pada temperatur ekstrem, dipadukan dengan aki AGM berkapasitas tinggi untuk kestabilan penuh sistem ECU modern.
+                                </p>
+                                <div class="d-flex flex-wrap gap-4">
+                                    <a href="{{ route('sparepart.search', ['category' => 'oli']) }}" class="sp-editorial-link">
+                                        <span>Kategori Oli</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </a>
+                                    <a href="{{ route('sparepart.search', ['category' => 'aki']) }}" class="sp-editorial-link">
+                                        <span>Kategori Aki</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                    </a>
+                                </div>
                             </div>
-                            <h4 class="sp-pillar-title">Fitment &amp; Garansi Resmi</h4>
-                            <p class="sp-pillar-desc">
-                                Pemasangan presisi menggunakan lift hidraulis sasis rendah oleh teknisi spesialis Climax Sport.
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -1212,6 +1319,15 @@
             { name: 'Bosch S5 A08 AGM Start-Stop', spec: 'High Cold Cranking Amps (CCA)', price: 'Rp 4.200.000', badge: 'READY STOCK' }
         ]
     };
+
+    function jumpToCategoryFinder(cat) {
+        const btn = document.querySelector(`.sp-cat-item[onclick*="'${cat}'"]`);
+        if (btn && !btn.classList.contains('active')) {
+            switchSparepartCategory(cat, btn);
+        }
+        const strip = document.querySelector('.sp-category-strip-section');
+        if (strip) strip.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 
     function switchSparepartCategory(cat, btnEl) {
         const isAlreadyActive = btnEl && btnEl.classList.contains('active');
